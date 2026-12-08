@@ -1864,7 +1864,6 @@ function replace_sepadaten($tmptext)
         'õ' => 'o',
         'Ø' => 'O',
         'ø' => 'o',
-        'ß' => 'ss',
         'Ü' => 'Ue',
         'ü' => 'ue',
         'Ù' => 'U',
