@@ -31,6 +31,31 @@ if (! defined('PLUGIN_FOLDER')) {
 spl_autoload_register('myAutoloader');
 
 /**
+ * Sendet eine JSON-Antwort. <, >, &, ' und " werden als \u-Folgen kodiert, damit die Antwort auch dann kein
+ * HTML oder Skript enthalten kann, wenn ein Browser den Typ application/json ignoriert.
+ *
+ * @param array<string,mixed> $data
+ * @return void
+ */
+function mbSendJson(array $data): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    echo mbJsonText($data);
+}
+
+/**
+ * @param array<string,mixed> $data
+ * @return string
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function mbJsonText(array $data): string
+{
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    return $json === false ? '{"status":"error","message":""}' : $json;
+}
+
+/**
  * Mein Autoloader
  * Script aus dem Netz
  * https://www.marcosimbuerger.ch/tech-blog/php-autoloader.html

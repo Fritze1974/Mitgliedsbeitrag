@@ -63,5 +63,5 @@ try {
         $membershipfeePlugin->showHtmlPage($rootPath . PLUGIN_FOLDER . '/templates/overview.plugin.membershipfee.tpl');
     }
 } catch (Throwable $e) {
-    echo $e->getMessage();
+    echo htmlspecialchars(strip_tags($e->getMessage()), ENT_QUOTES, 'UTF-8');
 }
