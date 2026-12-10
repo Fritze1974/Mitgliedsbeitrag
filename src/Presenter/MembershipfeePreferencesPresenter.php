@@ -617,6 +617,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                 $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                     'panel' => 'agestaggered_roles',
                     'mode' => 'set',
+                    'adm_csrf_token' => $gCurrentSession->getCsrfToken(),
                     'conf' => $conf
                 )) . '">
                             <i class="bi bi-trash"></i> ' . $gL10n->get('PLG_MEMBERSHIPFEE_DELETE_CONFIG') . '
@@ -628,6 +629,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'agestaggered_roles',
             'mode' => 'set',
+            'adm_csrf_token' => $gCurrentSession->getCsrfToken(),
             'conf' => - 1
         )) . '">
                     <i class="bi bi-copy"></i> ' . $gL10n->get('PLG_MEMBERSHIPFEE_ADD_ANOTHER_CONFIG') . '
@@ -709,6 +711,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                 $html = '<a id="add_trash" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                     'panel' => 'family_roles',
                     'mode' => 'set',
+                    'adm_csrf_token' => $gCurrentSession->getCsrfToken(),
                     'conf' => $conf
                 )) . '">
                             <i class="bi bi-trash"></i> ' . $gL10n->get('PLG_MEMBERSHIPFEE_DELETE_CONFIG') . '
@@ -720,6 +723,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'family_roles',
             'mode' => 'set',
+            'adm_csrf_token' => $gCurrentSession->getCsrfToken(),
             'conf' => - 1
         )) . '">
                     <i class="bi bi-copy"></i> ' . $gL10n->get('PLG_MEMBERSHIPFEE_ADD_ANOTHER_CONFIG') . '
@@ -975,7 +979,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                 $html = '<a id="add_trash" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                     'panel' => 'individual_contributions',
                     'mode' => 'set',
-
+                    'adm_csrf_token' => $gCurrentSession->getCsrfToken(),
                     'conf' => $conf
                 )) . '">
                             <i class="bi bi-trash"></i> ' . $gL10n->get('PLG_MEMBERSHIPFEE_DELETE_CONFIG') . '
@@ -987,6 +991,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'individual_contributions',
             'mode' => 'set',
+            'adm_csrf_token' => $gCurrentSession->getCsrfToken(),
             'conf' => - 1
         )) . '">
                     <i class="bi bi-copy"></i> ' . $gL10n->get('PLG_MEMBERSHIPFEE_ADD_ANOTHER_CONFIG') . '
@@ -1344,7 +1349,8 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         } else {
             $html = '<a class="icon-text-info" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                 'panel' => 'account_data',
-                'mode' => 'set'
+                'mode' => 'set',
+                'adm_csrf_token' => $gCurrentSession->getCsrfToken()
             )) . '">' . $gL10n->get('PLG_MEMBERSHIPFEE_MANDATE_CHANGE') . '</a>';
             $formAccountData->addCustomContent('mandate_change_desc_cust_cont', '', $html, array(
                 'helpTextId' => 'PLG_MEMBERSHIPFEE_MANDATE_CHANGE_DESC'
@@ -1667,6 +1673,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $smarty = $this->getSmartyTemplate();
         $formAccess->addToSmarty($smarty);
+        $gCurrentSession->addFormObject($formAccess);
         return $smarty->fetch(__DIR__ . '/../../templates/preferences.access.plugin.membershipfee.tpl');
     }
 
