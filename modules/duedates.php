@@ -30,6 +30,7 @@ use Admidio\UI\Presenter\FormPresenter;
 use Admidio\UI\Presenter\PagePresenter;
 use Admidio\Users\Entity\User;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\SequenceType;
 
 try {
     require_once (__DIR__ . '/../../../system/common.php');
@@ -110,10 +111,9 @@ try {
                     // er hat noch kein Faelligkeitsdatum, deshalb ein neues eintragen
                     $user->setValue('DUEDATE' . $gCurrentOrgId, $getDatumNeu);
 
-                    if ($getSequenceType == 'FRST') {
-                        $user->setValue('SEQUENCETYPE' . $gCurrentOrgId, '');
-                    } elseif ($getSequenceType != '') {
-                        $user->setValue('SEQUENCETYPE' . $gCurrentOrgId, $getSequenceType);
+                    // FRST wird als leerer Wert gespeichert (siehe SequenceType)
+                    if ($getSequenceType != '') {
+                        $user->setValue('SEQUENCETYPE' . $gCurrentOrgId, SequenceType::toStored($getSequenceType));
                     }
                 } else {
                     // er hat bereits ein Faelligkeitsdatum, deshalb das vorhandene loeschen

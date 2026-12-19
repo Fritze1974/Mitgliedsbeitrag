@@ -17,6 +17,7 @@ use Admidio\UI\Component\DataTables;
 use Admidio\UI\Presenter\FormPresenter;
 use Admidio\UI\Presenter\PagePresenter;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\SequenceType;
 
 try {
     require_once (__DIR__ . '/../../../system/common.php');
@@ -65,14 +66,12 @@ try {
                 $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]]['FRST'] = 0;
             }
 
-            if ($memberdata['SEQUENCETYPE' . $gCurrentOrgId] == 'FNAL') {
-                $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]]['FNAL'] ++;
-            } elseif ($memberdata['SEQUENCETYPE' . $gCurrentOrgId] == 'RCUR') {
-                $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]]['RCUR'] ++;
-            } elseif ($memberdata['SEQUENCETYPE' . $gCurrentOrgId] == 'OOFF') {
-                $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]]['OOFF'] ++;
+            // ein leerer Lastschrifttyp bedeutet FRST (siehe SequenceType)
+            $sequenceTypeMember = SequenceType::effective($memberdata['SEQUENCETYPE' . $gCurrentOrgId]);
+            if (in_array($sequenceTypeMember, array(SequenceType::FINAL, SequenceType::RECURRING, SequenceType::ONE_OFF), true)) {
+                $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]][$sequenceTypeMember] ++;
             } else {
-                $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]]['FRST'] ++;
+                $duedates[$memberdata['DUEDATE' . $gCurrentOrgId]][SequenceType::FIRST] ++;
             }
         }
     }

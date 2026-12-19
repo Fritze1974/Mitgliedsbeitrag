@@ -22,6 +22,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
+- The rule that an empty sequence type means a first direct debit (FRST) is kept in one class (`SequenceType`), used by the SEPA export, the overview of due dates, the setting of due dates and the mandate change.
 
 ### Fixed
 - The role overview no longer fails with an error when there are no fee roles yet.

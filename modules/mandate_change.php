@@ -29,6 +29,7 @@ use Admidio\UI\Presenter\FormPresenter;
 use Admidio\UI\Presenter\PagePresenter;
 use Admidio\Users\Entity\User;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\SequenceType;
 
 try {
     require_once (__DIR__ . '/../../../system/common.php');
@@ -126,7 +127,7 @@ try {
                 $user->setValue('IBAN', $getIBAN);
                 $user->setValue('BIC', $getBIC);
                 $user->setValue('BANK', $getBank);
-                $user->setValue('SEQUENCETYPE' . $gCurrentOrgId, '');
+                $user->setValue('SEQUENCETYPE' . $gCurrentOrgId, SequenceType::toStored(SequenceType::FIRST));
                 $user->setValue('ORIG_DEBTOR_AGENT', 'SMNDA');
 
                 // wenn die Bank gewechselt wurde, braucht die neue Bank die urspruengliche IBAN nicht zu kennen

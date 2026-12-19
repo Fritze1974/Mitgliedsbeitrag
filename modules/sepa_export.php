@@ -23,6 +23,7 @@ use Admidio\Infrastructure\Utils\FileSystemUtils;
 use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\Users\Entity\User;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\SequenceType;
 
 try {
     require_once (__DIR__ . '/../src/common_function.php');
@@ -101,7 +102,7 @@ try {
     // alle Mitglieder durchlaufen und das Array $zpflgt befuellen
     foreach ($members as $member => $memberdata) {
         $dueDateMember = $memberdata['DUEDATE' . $gCurrentOrgId];
-        $sequenceTypeMember = (empty($memberdata['SEQUENCETYPE' . $gCurrentOrgId])) ? 'FRST' : $memberdata['SEQUENCETYPE' . $gCurrentOrgId];
+        $sequenceTypeMember = SequenceType::effective($memberdata['SEQUENCETYPE' . $gCurrentOrgId]);
 
         if (! empty($memberdata['FEE' . $gCurrentOrgId]) && empty($memberdata['PAID' . $gCurrentOrgId]) && ! empty($memberdata['IBAN']) && in_array($dueDateMember . $sequenceTypeMember, $_POST['duedatesepatype'])) {
             $zpflgt[$member]['duedate'] = '';
