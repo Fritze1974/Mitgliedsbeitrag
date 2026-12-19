@@ -15,9 +15,10 @@
  * but for the organization passed as parameter instead of the current organization, so that
  * other plugins (for example cashbook) can use it.
  *
- * The service only changes the values of the user object and does not call save().
- * The caller decides when to save and therefore also whether the change history
- * and the notifications about profile changes are written.
+ * markPaid() and markUnpaid() only change the values of the user object and do not call save().
+ * The caller saves the user, either itself or with saveUser(). Saving writes the change history
+ * of Admidio if it is enabled; saveUser() can keep the changes out of the notification
+ * about profile changes.
  */
 namespace AdmidioPlugin\MembershipFee\Service;
 
@@ -25,6 +26,17 @@ use Admidio\Users\Entity\User;
 
 class PaymentService
 {
+    /**
+     * Returns the payment date of the membership fee in the profile fields of the organization
+     * @param User $user  User object, already read
+     * @param int  $orgId Id of the organization whose profile fields are used
+     * @return string Payment date in the format Y-m-d, or an empty string if no payment date is set
+     */
+    public static function getPaidDate(User $user, int $orgId): string
+    {
+        return (string) $user->getValue('PAID' . $orgId, 'Y-m-d');
+    }
+
     /**
      * Marks the membership fee of the user as paid in the profile fields of the organization
      *
@@ -71,5 +83,52 @@ class PaymentService
         }
 
         return true;
+    }
+
+    /**
+     * Removes the payment date of the membership fee, but only if it is the expected date,
+     * e.g. the date of the payment that was returned
+     *
+     * Like the page payments.php it only clears PAID<orgId>; due date, sequence type and the
+     * data of a mandate change are not restored.
+     *
+     * @param User   $user             User object, already read; it is changed but not saved
+     * @param int    $orgId            Id of the organization whose profile fields are used
+     * @param string $expectedPaidDate Payment date that may be removed, in the format Y-m-d
+     * @return bool true if the payment date was removed, false if no payment date is set
+     *              or it differs from $expectedPaidDate
+     */
+    public static function markUnpaid(User $user, int $orgId, string $expectedPaidDate): bool
+    {
+        $paidDate = self::getPaidDate($user, $orgId);
+        if ($paidDate === '' || $paidDate !== $expectedPaidDate) {
+            return false;
+        }
+
+        $user->setValue('PAID' . $orgId, '');
+        return true;
+    }
+
+    /**
+     * Saves the user after markPaid() or markUnpaid()
+     *
+     * The change history of Admidio is written if it is enabled. If $suppressNotification is true,
+     * the changes of this user are removed from the notification about profile changes after saving
+     * (the changes are only recorded when they are saved, so they have to be removed afterwards).
+     *
+     * @param User $user                 User object to save
+     * @param bool $suppressNotification Keep the changes out of the notification about profile changes (default)
+     * @return void
+     * @throws \Admidio\Infrastructure\Exception
+     */
+    public static function saveUser(User $user, bool $suppressNotification = true): void
+    {
+        global $gChangeNotification;
+
+        $user->save();
+
+        if ($suppressNotification && isset($gChangeNotification)) {
+            $gChangeNotification->clearChanges((int) $user->getValue('usr_id'));
+        }
     }
 }
