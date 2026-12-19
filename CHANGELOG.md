@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.0-beta.6 (working state of branch dev/lastschrift-service, not released)
+
+Test version only. Contains `SequenceType` and `PaymentService` (see *Changed* of 7.0.0).
+
 ## 7.0.0
 
 First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
