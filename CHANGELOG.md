@@ -23,6 +23,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 - The rule that an empty sequence type means a first direct debit (FRST) is kept in one class (`SequenceType`), used by the SEPA export, the overview of due dates, the setting of due dates and the mandate change.
+- New service `PaymentService::markPaid()` that marks the fee of a member as paid for a given organisation, with the same steps as the page *Payments*; it changes the user object without saving it, so that other plugins can use it.
 
 ### Fixed
 - The role overview no longer fails with an error when there are no fee roles yet.
