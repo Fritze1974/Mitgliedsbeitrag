@@ -1,10 +1,11 @@
 # 5. Menu SEPA
 
-[← Menu Fees](04-menu-fees.md) · [Contents](README.md) · [Next: Menu Invoice →](06-menu-invoice.md)
+[← Menu Fees](04-menu-fees.md) · [Contents](README.md) · [Next: Menu Invoice →](06-menu-invoice.md) · 🇩🇪 [Deutsch](../de/05-menue-sepa.md)
 
-![Menu SEPA](../images/en/image26.png)
+The menu **SEPA** contains all functions for direct debits: Due date, Export, Pre-notification, Create mandate
+references and Edit mandate.
 
-The menu **SEPA** contains all SEPA functions.
+<!-- Bild folgt später: ![Menu SEPA](../images/en/13-menu-sepa.png) -->
 
 > **Important**
 > Due date, export and pre-notification require a completed fee calculation.
@@ -13,130 +14,137 @@ All data created by the SEPA functions, such as mandate reference, mandate date 
 in a member's profile. Think carefully before changing them by hand: each SEPA function builds on another and needs
 certain data. For example, a due date can only be set if mandate reference and mandate date exist.
 
-Downloading a file or sending pre-notifications is only possible once at least one due date has been set.
+Downloading a file or sending pre-notifications is only possible once at least one due date is set.
 
 > **Important**
-> The setting *Due date for all* (*→ Preferences – Membership Fee – SEPA*) allows a due date even without IBAN and mandate
-> data. This way the placeholder `#due_day#` can be used in e-mail notifications, e.g. to send payment requests to
-> members who do not pay by direct debit.
+> With the setting *Due date for all* (*→ Preferences – Export & Communication – SEPA*) a due date can also be set
+> without IBAN and mandate data. The placeholder `#due_day#` can then be used in email notifications, e.g. to send
+> payment requests to members who do not take part in direct debit.
 
 ## Sequence types
 
 The plugin knows these sequence types:
 
-| Type | Meaning |
-|---|---|
-| FRST | first direct debit sequence |
-| RCUR | recurrent direct debit sequence |
-| FNAL | final direct debit sequence |
-| OOFF | one-off direct debit sequence |
+| Type | Meaning | in the profile field *Sequence type* |
+|---|---|---|
+| FRST | first direct debit sequence | empty |
+| RCUR | recurrent direct debit sequence | `RCUR` |
+| FNAL | final direct debit sequence | `FNAL` |
+| OOFF | one-off direct debit sequence | `OOFF` |
 
-When a paid date is set for the first time, FRST permanently becomes RCUR. After that, RCUR can only be changed
+An empty profile field *Sequence type* means FRST for the plugin. If a payment date is set while a due date is entered
+and the sequence type is empty, it permanently becomes RCUR. After that the sequence type can only be changed
 
-- through a change of mandate,
+- through a mandate change (back to FRST when the bank changes),
 - under *→ SEPA – Due date* or
 - in the member's profile.
 
 ## Due date
 
-**Due date** opens the view in which the due date is set.
+**Due date** opens the view in which the due date is set. It shows members with fee, mandate reference, mandate date
+and IBAN whose fee has not been paid yet (with *Due date for all* also members without IBAN and mandate data).
 
-![Due date view](../images/en/image27.png)
+![View Due date with dates set](../images/en/14-due-date.png)
 
-![Due date set](../images/en/image28.png)
+1. Choose the **Due date** at the top.
+2. Under **Sequence type** choose whether a sequence type is entered at the same time (*not change*, RCUR, FNAL, OOFF
+   or FRST).
+3. Use the **Filter** to show all members, only those with or only those without a due date; optionally limit them
+   through the role selection.
+4. Click a member's checkbox: the date is entered; an existing date is removed. The checkbox in the table header does
+   this for all members shown.
 
 > **Note**
-> *→ Preferences – Membership Fee – Delete* deletes all due dates at once.
+> *→ Preferences – Fees – Delete – Duedate only* deletes all due dates at once.
 
 ## Export
 
-**Export** creates the SEPA XML file. Export is only possible when due dates exist.
+**Export** creates the SEPA XML file or the control file. The table shows the number of members for FRST, RCUR, FNAL
+and OOFF per due date. Combinations without members cannot be ticked. Without due dates the plugin says that the
+download is only possible after setting one.
 
-![Export without due dates](../images/en/image29.png)
+![Export with due dates and sequence types](../images/en/15-sepa-export.png)
 
-![Export with due dates](../images/en/image30.png)
+1. Tick one or more combinations of due date and sequence type.
+2. Choose *XML file* or *Control file*.
+3. Click *Create export file*.
 
 ### XML file
 
-If several combinations of due date and sequence type are selected under *→ SEPA – Export*, the XML file contains
-several payment blocks (`PmtTpInf`). With the selection in the following picture the file is named e.g.
-`sepa_2022-10-23-RCUR_2022-10-21-FRST_2022-10-21-RCUR.xml`.
+The format of the XML file is chosen under *→ Preferences – Export & Communication – SEPA*: **pain.008.001.08**
+(default) or **pain.008.001.02**. Ask your bank or the vendor of your home banking program which format it accepts.
 
-![Several combinations selected](../images/en/image31.png)
-
-If only one combination is selected (only one box ticked), the XML file contains exactly one payment block. It should
-be readable by all banks and online banking programs. With the selection in the following picture the file is named
-e.g. `sepa_2022-10-21-RCUR.xml`.
-
-![One combination selected](../images/en/image32.png)
+If several combinations are ticked, the XML file contains several payment blocks (`PmtInf`), e.g.
+`sepa_2026-03-01-RCUR_2026-03-01-FRST.xml`. If only one combination is ticked, the file contains exactly one payment
+block, e.g. `sepa_2026-03-01-RCUR.xml`. The file name starts with the name set under *SEPA*.
 
 > **Note**
-> Some savings banks and also Jameica/Hibiscus used to fail on XML files with several payment blocks. If in doubt,
-> create one file per due date and sequence type.
+> Some banks and home banking programs cannot read XML files with several payment blocks. If in doubt, create one file
+> per due date and sequence type.
+
+For an account outside the EU/EEA (e.g. Switzerland) a BIC is required. If it is missing, the file is not created and
+the account is named.
 
 ### Control file
 
-The control file contains the same data as the XML file, only in a more readable form. Its structure is fixed.
+The control file contains the same data as the XML file, only easier to read, as XLSX or CSV (setting under *SEPA*).
+Its structure is fixed.
 
 ## Pre-notification
 
-**Pre-notification** sends SEPA pre-notifications.
+**Pre-notification** sends SEPA pre-notifications or creates a file for mail merge.
 
-![Pre-notification view](../images/en/image33.png)
+![View Pre-notification](../images/en/16-pre-notification.png)
+
+1. Choose the **Due date** at the top for which members are to be informed.
+2. Mark the members.
+3. *Export* creates a file (XLSX or CSV) for mail merge; *Email* opens the messages module.
 
 > **Note**
-> Before a direct debit, the creditor must inform the debtor about the planned collection (pre-notification, at least
-> 14 days before the debit). This can also be done with a contract or an invoice that lists several due dates and the
-> amounts.
+> Before a direct debit, the creditor must inform the debtor about the planned collection (pre-notification). The
+> period follows from the agreement with the member; without an agreement it is 14 calendar days. This can also be done
+> by a contract or an invoice listing several due dates and the amounts.
 >
 > If the amount of a recurrent debit changes, a new pre-notification is required.
 >
-> Pre-notifications are always sent to the account holder. If the account holder's address is unknown, inform the
-> member instead and ask them to pass the information on.
+> Pre-notifications go to the account holder. If the account holder's address is unknown, the member is informed
+> instead and asked to pass the information on.
 
-Set the message text with placeholders under *→ Preferences – Membership Fee – Email notifications*.
+The message text with placeholders is set under *→ Preferences – Export & Communication – Email notifications*.
 
-**Example: e-mail to one selected member**
+- **One member marked:** the message goes to one person only; the text already contains the real data.
+- **Several members marked:** the text contains placeholders. They are replaced for each person only when the message
+  is sent.
 
-![One member selected](../images/en/image34.png)
-
-![Message to one member](../images/en/image35.png)
-
-As the message goes to one person only, the text already contains the real values.
-
-**Example: e-mail to several selected members**
-
-![Several members selected](../images/en/image36.png)
-
-![Message to several members](../images/en/image37.png)
-
-The text contains placeholders. They are replaced for each person when the message is sent.
+<!-- Bild folgt später: ![Message to several members with placeholders](../images/en/17-pre-notification-mail.png) -->
 
 ## Create mandate references
 
-**Create mandate references** creates mandate references according to the settings under
-*→ Preferences – Membership Fee – Mandate management*.
+**Create mandate references** creates mandate references according to *→ Preferences – System – Mandate management*.
+By default for all members with an IBAN who have no mandate reference yet; through the role selection only for certain
+roles.
 
-A preview is shown first.
+A preview is shown first. Only *Save* stores the new mandate references.
 
-![Mandate references preview](../images/en/image38.png)
-
-The new mandate references are only stored when you click *Save*.
+![Preview of the mandate references](../images/en/18-mandate-references.png)
 
 ## Edit mandate
 
-**Edit mandate** sets a mandate date or records a change of mandate.
+**Edit mandate** sets a mandate date or records a mandate change.
 
-![Mandates view](../images/en/image39.png)
+![View Mandates](../images/en/19-mandates.png)
 
-The change of mandate of a member is opened with the edit icon in the member's row.
+- **Set mandate date:** choose the date at the top and tick the member's checkbox. Once set, a mandate date can only be
+  changed through *Edit profile*. The filter shows all members, only those with or only those without a mandate date.
+- **Change of mandate:** through the edit icon in the member's row.
 
-![Open the change of mandate](../images/en/image40.png)
-
-![Change of mandate for the payer](../images/en/image41.png)
+<!-- Bild folgt später: ![Change of mandate for a payer](../images/en/20-mandate-change.png) -->
 
 > **Note**
-> A change of mandate is required if mandate data have changed since the last collection.
+> A change of mandate is needed when mandate data have changed since the last collection, e.g. a new IBAN at the same
+> bank, a change to another bank or a new mandate reference. No new mandate is needed for this. The previous values
+> are stored in *Original IBAN*, *Original bank* or *Original mandate reference* and are emptied with the next payment
+> date.
 
 ---
 

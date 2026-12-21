@@ -1,17 +1,27 @@
 # 8. Einstellungen
 
-[← Menü Extras](07-menue-extras.md) · [Inhalt](README.md) · [Weiter: Ablauf einer Beitragsberechnung →](09-ablauf.md)
+[← Menü Extras](07-menue-extras.md) · [Inhalt](README.md) · [Weiter: Ablauf einer Beitragsberechnung →](09-ablauf.md) · 🇬🇧 [English](../en/08-preferences.md)
 
 Alle Einstellungen des Plugins stehen in den Einstellungen von Admidio unter *Administration → Einstellungen →
 Erweiterungen*. Dort gibt es fünf Bereiche: *Mitgliedsbeitrag: Beiträge*, *Mitgliedsbeitrag: Rollen*,
 *Mitgliedsbeitrag: Export & Kommunikation*, *Mitgliedsbeitrag: System* und *Mitgliedsbeitrag: Sicherheit*. Jeder
 Bereich zeigt seine Unterbereiche als Karten untereinander; jede Karte wird mit ihrem eigenen *Speichern* gesichert.
+Zusätzlich steht unter *Übersicht Erweiterungen* ein Eintrag *Mitgliedsbeitrag* mit der Einstellung **Widget anzeigen**
+(siehe [Übersichts-Widget](09-ablauf.md#übersichts-widget)).
 
 Die Einstellungen von Admidio dürfen nur Administratoren aufrufen. Rollen, denen die Einstellungen unter
-*Mitgliedsbeitrag: Sicherheit – Zugriffsberechtigung für Einstellungen* freigegeben sind, erreichen sie weiter im Plugin über *→ Extras –
-Einstellungen*; Administratoren sehen diesen Menüpunkt nicht mehr.
+*Mitgliedsbeitrag: Sicherheit – Zugriffsberechtigung für Einstellungen* freigegeben sind, erreichen sie im Plugin über
+*→ Extras – Einstellungen*; Administratoren sehen diesen Menüpunkt nicht.
 
-![Einstellungen des Plugins](../images/de/einstellungen.png)
+| Bereich | Karten |
+|---|---|
+| Mitgliedsbeitrag: Beiträge | Beitragseinstellungen, Prüfungen, Löschen |
+| Mitgliedsbeitrag: Rollen | Altersgestaffelte Rollen, Familienrollen, Multiplikatorrollen, Erweiterte Rollenbearbeitung, Terminauswahl, Individualbeiträge |
+| Mitgliedsbeitrag: Export & Kommunikation | SEPA, Rechnung, E-Mail-Benachrichtigungen, Systembenachrichtigung |
+| Mitgliedsbeitrag: System | Kontodaten, Mandatsverwaltung, Ansichtsdefinitionen, Übersichts-Widget, Änderungshistorie, Voreinstellung Rollenauswahl, Deinstallation |
+| Mitgliedsbeitrag: Sicherheit | Zugriffsberechtigung für Einstellungen |
+
+![Bereiche des Plugins unter Einstellungen → Erweiterungen](../images/de/30-einstellungen-bereiche.png)
 
 ## Beiträge
 
@@ -21,21 +31,17 @@ Allgemeine Einstellungen zur Beitragsberechnung: Präfix und Suffix des Beitrags
 Beitragsberechnung, Abrunden der Beiträge, Mindestberechnungsbetrag, Namen im Beitragstext und Trennzeichen. Jeder
 Punkt hat einen kurzen Hilfetext.
 
-![Beitragseinstellungen, Teil 1](../images/de/image65.png)
-
-![Beitragseinstellungen, Teil 2](../images/de/image66.png)
+![Beitragseinstellungen](../images/de/31-einst-beitragseinstellungen.png)
 
 ### Prüfungen
 
 Einstellungen für die [Prüfungen](07-menue-extras.md#prüfungen). Jede Prüfung kann hier einzeln aktiviert werden.
 Manche Prüfungen haben eigene Einstellungen. Sie wirken sich nicht auf die Beitragsberechnung aus.
 
-![Prüfungen](../images/de/image67.png)
+<!-- Bild folgt später: ![Prüfungen](../images/de/32-einst-pruefungen.png) -->
 
 **Rollenmitgliedschaft (Altersgestaffelte Rollen)**: Hier wird gewählt, welche Staffelungen nicht in die Prüfung
 einbezogen werden.
-
-![Prüfung Rollenmitgliedschaft (Altersgestaffelte Rollen)](../images/de/image68.png)
 
 **Rollenmitgliedschaft (Pflicht)**: Hier werden alle Beitragsrollen gewählt, von denen ein Mitglied mindestens einer
 angehören muss. Alle möglichen Rollen werden markiert.
@@ -44,26 +50,18 @@ Beispiel: Ein Mitglied soll entweder in einer altersgestaffelten Rolle **oder** 
 der Rolle Ehrenmitglieder sein. Dann werden *Altersgestaffelte Rollen*, *Familienrollen* und *Ehrenmitglieder*
 markiert.
 
-![Prüfung Rollenmitgliedschaft (Pflicht)](../images/de/image69.png)
-
 **Rollenmitgliedschaft (Ausschluss)**: Hier wird gewählt, welche Beitragsrollen sich gegenseitig ausschließen. Darf ein
 Mitglied z. B. nicht gleichzeitig in einer altersgestaffelten Rolle und einer Familienrolle sein (doppelte
 Beitragsberechnung), wird *Altersgestaffelte Rollen ./. Familienrollen* markiert.
 
-![Prüfung Rollenmitgliedschaft (Ausschluss)](../images/de/image70.png)
-
 Mit der **Kategorieauswahl** werden die Kategorien gewählt, deren Rollen ein Mitglied grundsätzlich angehören muss, um
 bei den Prüfungen der Rollenmitgliedschaften berücksichtigt zu werden. Ohne Auswahl ist diese Option ohne Wirkung.
-
-![Kategorieauswahl](../images/de/image71.png)
 
 **Familienrollen**: Hier werden die Prüfbedingungen für Familienrollen festgelegt. Für jedes Präfix einer
 Familienrolle kann eine eigene Prüfbedingung im Format `von*bis:Anzahl` angegeben werden. Mehrere Bedingungen werden
 durch Semikolon getrennt. Geprüft wird, ob ein Mitglied einer Familienrolle aufgrund seines Alters nicht in einer
 Familienrolle mit diesem Präfix sein dürfte. Alle Prüfungen beziehen sich auf den Referenzzeitpunkt der
 altersgestaffelten Rollen.
-
-![Prüfung Familienrollen](../images/de/image72.png)
 
 Beispiele für Prüfbedingungen:
 
@@ -123,14 +121,20 @@ Fazit: viel Arbeit bei der Einrichtung, danach läuft es fast von selbst.
 **Weitere Prüfungen**: Kontodaten, Mandatsverwaltung, IBAN-Test und BIC-Test werden einfach aktiviert oder
 deaktiviert.
 
-![Weitere Prüfungen](../images/de/image73.png)
-
 ### Löschen
 
-Über **Löschen** werden Einträge wie Beitrag, Beitragstext, Bezahlt-Datum oder Fälligkeitsdatum in der Datenbank
-gelöscht, z. B. *Alles löschen* am Ende eines Beitragsjahres.
+Über **Löschen** werden Beitrag, Beitragstext, Bezahlt-Datum oder Fälligkeitsdatum in der Datenbank gelöscht. Hinter
+jeder Option steht die Anzahl der betroffenen Mitglieder.
 
-![Löschen](../images/de/image74.png)
+| Option | löscht |
+|---|---|
+| Alles löschen | alle Beiträge mit Beitragstext und Bezahlt-Datum, z. B. am Ende eines Beitragsjahres |
+| Mit Bezahlt-Datum | nur die Beiträge (mit Beitragstext und Bezahlt-Datum), bei denen ein Bezahlt-Datum vorhanden ist |
+| Ohne Bezahlt-Datum | nur die Beiträge (mit Beitragstext), bei denen kein Bezahlt-Datum vorhanden ist |
+| Nur Bezahlt-Datum | nur das Bezahlt-Datum |
+| Nur Fälligkeitsdatum | nur das Fälligkeitsdatum |
+
+![Löschen](../images/de/33-einst-loeschen.png)
 
 ## Rollen
 
@@ -138,30 +142,22 @@ gelöscht, z. B. *Alles löschen* am Ende eines Beitragsjahres.
 
 Monatsversatz und Trennzeichen der [altersgestaffelten Rollen](02-beitragsrollen.md#altersgestaffelte-rollen).
 
-![Altersgestaffelte Rollen: Monatsversatz](../images/de/image75.png)
-
-![Altersgestaffelte Rollen: Trennzeichen](../images/de/image76.png)
-
 ### Familienrollen
 
 Präfix, Beitrag, Beitragszeitraum und Beschreibung der [Familienrollen](02-beitragsrollen.md#familienrollen).
 
-![Familienrollen](../images/de/image77.png)
+![Familienrollen](../images/de/34-einst-familienrollen.png)
 
 ### Multiplikatorrollen
 
 Hier werden eine oder mehrere Familienrollen als
 [Multiplikatorrollen](02-beitragsrollen.md#multiplikatorrollen) festgelegt.
 
-![Multiplikatorrollen](../images/de/image78.png)
-
 ### Erweiterte Rollenbearbeitung
 
 Hier werden Beitrag, Beitragszeitraum und Beschreibung der Beitragsrollen (außer Familienrollen) bearbeitet. Nur hier
 kann ein Beitrag mit Nachkommastellen oder ein negativer Beitrag eingegeben werden. Unter *Gruppen & Rollen* ist das
 nicht möglich.
-
-![Erweiterte Rollenbearbeitung](../images/de/image79.png)
 
 ### Terminauswahl
 
@@ -173,68 +169,59 @@ Die **Terminauswahl** gibt den gewählten Veranstaltungen einen Beitrag von 0 un
 Damit erkennt das Plugin sie als Beitragsrollen, und der Beitrag kann unter *Erweiterte Rollenbearbeitung* eingetragen
 werden.
 
-![Terminauswahl](../images/de/image80.png)
-
 ### Individualbeiträge
 
 Hier wird das Modul [Individualbeiträge](02-beitragsrollen.md#individualbeiträge) aktiviert und es werden die
 Konfigurationen angelegt.
 
-![Individualbeiträge](../images/de/image81.png)
-
-Beispiele für Grund- und Verbrauchsbeträge für Wasser und Strom:
-
-![Grundbetrag Wassergebühren](../images/de/image82.png)
-
-![Verbrauchsbetrag Wassergebühren](../images/de/image83.png)
-
-![Grundbetrag Stromgebühren](../images/de/image84.png)
-
-![Verbrauchsbetrag Stromgebühren](../images/de/image85.png)
+<!-- Bild folgt später: ![Individualbeiträge mit Grund- und Verbrauchsbetrag](../images/de/35-einst-individualbeitraege.png) -->
 
 ## Export & Kommunikation
 
 ### SEPA
 
-Dateinamen und Formate für SEPA-XML-Datei, Kontrolldatei und Vorabinformation sowie die Einstellung
-*Fälligkeitsdatum für alle*.
+| Einstellung | Standard |
+|---|---|
+| XML-Dateiname (ohne Endung) | `sepa` |
+| XML-Datei Format | `pain.008.001.08` (Alternative: `pain.008.001.02`) |
+| Kontrolldateiname und Kontrolldateityp | XLSX oder CSV |
+| Vorabinformation Exportdateiname und Exportdateityp | XLSX oder CSV |
+| Fälligkeitsdatum für alle | aus; ermöglicht ein Fälligkeitsdatum auch ohne IBAN und Mandatsdaten |
 
-![SEPA](../images/de/image86.png)
+Dateinamen werden ohne Endung angegeben. Das Plugin hängt Fälligkeitsdatum und Sequenztyp an, z. B.
+`sepa_2026-03-01-RCUR.xml`.
+
+![SEPA mit Format der XML-Datei](../images/de/36-einst-sepa.png)
 
 ### Rechnung
 
 Dateiname und Dateityp für den Export der Rechnungsdaten.
 
-![Rechnung](../images/de/image87.png)
-
 ### E-Mail-Benachrichtigungen
 
-Die Texte für Zahlungserinnerung, Vorabinformation und Zahlungsaufforderung. Jeder Text besteht aus Betreff und
+Die Texte für Zahlungserinnerung (*Beitragszahlungen E-Mail-Text*), Vorabinformation und Zahlungsaufforderung
+(*Rechnung E-Mail-Text*). Die Standardtexte kommen aus der Sprachdatei, die beim ersten Anzeigen aktiv ist. Jeder Text besteht aus Betreff und
 Inhalt, getrennt durch die Platzhalter `#subject#` und `#content#`. Welche weiteren Platzhalter es gibt, steht in der
 Beschreibung auf der Seite.
 
-![E-Mail-Benachrichtigungen, Platzhalter](../images/de/image88.png)
-
-![E-Mail-Benachrichtigungen, Texte](../images/de/image89.png)
+<!-- Bild folgt später: ![E-Mail-Benachrichtigungen](../images/de/37-einst-email.png) -->
 
 ### Systembenachrichtigung
 
 Admidio benachrichtigt bei Profiländerungen. Bei Arbeiten mit dem Plugin (z. B. einer Neuberechnung) können dabei
 sehr viele Benachrichtigungen entstehen. Hier können sie für das Plugin vorübergehend ausgesetzt werden.
 
-![Systembenachrichtigung](../images/de/image90.png)
-
 ## System
 
 ### Kontodaten
 
-Die Kontodaten des Vereins als Zahlungsempfänger.
+Die Kontodaten des Vereins: IBAN, BIC, Bank, Zahlungsempfänger und Gläubiger-Identifikationsnummer.
+Vorbelegt sind Platzhalter (*Musterverein e.V.*, *Sparkasse Musterstadt*, IBAN `DE123456789`, BIC `ABCDEFGH`,
+Gläubiger-ID `DE98ZZZ09999999999`), die vor dem ersten Export ersetzt werden müssen.
 
-![Kontodaten](../images/de/image91.png)
+![Kontodaten des Vereins](../images/de/38-einst-kontodaten.png)
 
 Über den Link *Mandatsänderung* wird eine Mandatsänderung des Zahlungsempfängers erfasst.
-
-![Mandatsänderung des Zahlungsempfängers](../images/de/image92.png)
 
 > **Hinweis**
 > Eine Mandatsänderung ist nötig, wenn sich Mandatsdaten seit dem letzten Einzug geändert haben.
@@ -243,7 +230,7 @@ Die Kontodaten des Vereins als Zahlungsempfänger.
 
 Hier wird festgelegt, wie die Mandatsreferenz aufgebaut ist.
 
-![Mandatsverwaltung](../images/de/image93.png)
+![Mandatsverwaltung](../images/de/39-einst-mandatsverwaltung.png)
 
 > **Hinweis**
 > Eine einmal erstellte Mandatsreferenz sollte nicht mehr geändert werden. Wird sie doch geändert, ist eine
@@ -274,14 +261,12 @@ Eine Mandatsreferenz besteht aus drei Abschnitten. Die Mindestlänge wird in den
 Hier werden die Spalten (Profilfelder) der Ansichten *Beitragszahlungen*, *Mandatsverwaltung*, *Fälligkeitsdatum* und
 *Rechnung* festgelegt.
 
-![Ansichtsdefinitionen](../images/de/image94.png)
-
-![Spalten einer Ansicht](../images/de/image95.png)
+<!-- Bild folgt später: ![Ansichtsdefinitionen](../images/de/40-einst-ansichtsdefinitionen.png) -->
 
 ### Übersichts-Widget
 
 Das Widget auf der Übersichtsseite von Admidio. Ob und wann es angezeigt wird, wird in den Admidio-Einstellungen
-festgelegt; der Button führt direkt dorthin. Mehr dazu im Kapitel
+festgelegt (*Übersicht Erweiterungen*); der Button *Widget-Einstellungen öffnen* führt direkt dorthin. Mehr dazu im Kapitel
 [Ablauf einer Beitragsberechnung](09-ablauf.md#übersichts-widget).
 
 ### Änderungshistorie
@@ -289,14 +274,10 @@ festgelegt; der Button führt direkt dorthin. Mehr dazu im Kapitel
 Admidio protokolliert alle Änderungen an Profildaten. Bei Arbeiten mit dem Plugin (z. B. einer Neuberechnung) kann
 das Protokoll dadurch stark wachsen. Hier kann die Protokollierung für das Plugin vorübergehend ausgesetzt werden.
 
-![Änderungshistorie](../images/de/image96.png)
-
 ### Voreinstellung Rollenauswahl
 
-Für einige Seiten (z. B. Neuberechnung, Beitragszahlungen oder Mitgliedsnummern erzeugen) kann hier eine
-Rollenauswahl vorbelegt werden.
-
-![Voreinstellung Rollenauswahl](../images/de/image97.png)
+Für die Seiten Neuberechnung, Beitragszahlungen, Fälligkeitsdatum und Mitgliedsnummern erzeugen kann hier die
+*Rollenauswahl* vorbelegt werden.
 
 ### Deinstallation
 
@@ -307,13 +288,14 @@ Die Deinstallation löscht in der **aktuellen Organisation**
 - die E-Mail-Texte sowie
 - die Profilfelder und Kategorien des Plugins mit allen darin gespeicherten Daten
 
-und deaktiviert das Plugin anschließend für diese Organisation. Profilfelder, die noch in einer anderen Organisation
-verwendet werden, bleiben erhalten. Nach der Rückfrage zeigt das Plugin eine Liste aller Löschvorgänge an.
+und deaktiviert das Plugin anschließend für diese Organisation. Der Menüpunkt bleibt erhalten. Profilfelder und
+Kategorien, die noch in einer anderen Organisation verwendet werden (z. B. die Kontodaten), bleiben ebenfalls
+erhalten. Nach der Rückfrage zeigt das Plugin eine Liste aller Löschvorgänge an.
 
 Das Plugin selbst wird unter *Administration → Erweiterungen* entfernt (siehe
 [Entfernen](01-installation.md#entfernen)).
 
-![Deinstallation](../images/de/image98.png)
+<!-- Bild folgt später: ![Deinstallation](../images/de/41-einst-deinstallation.png) -->
 
 > **Achtung**
 > Gelöschte Mitgliederdaten (z. B. IBAN oder Mitgliedsnummer) können nicht wiederhergestellt werden!
@@ -322,9 +304,14 @@ Das Plugin selbst wird unter *Administration → Erweiterungen* entfernt (siehe
 
 ### Zugriffsberechtigung für Einstellungen
 
-Hier können zusätzlich zur Rolle *Administrator* weitere Rollen für die Einstellungen berechtigt werden.
+Hier können zusätzlich zur Rolle *Administrator* weitere Rollen für die Einstellungen berechtigt werden. Zur Auswahl
+stehen die aktiven Rollen der Organisation ohne die Teilnehmerrollen von Veranstaltungen.
 
-![Zugriffsberechtigung für Einstellungen](../images/de/image101.png)
+**In untergeordneten Organisationen erlauben** erscheint nur für Administrator/innen der übergeordneten
+Organisation. Ist es eingeschaltet, dürfen Administrator/innen untergeordneter Organisationen das Plugin für ihre
+Organisation aktivieren (siehe [Mehrere Organisationen](01-installation.md#mehrere-organisationen)). Standard: aus.
+
+![Zugriffsberechtigung für Einstellungen](../images/de/03-einst-sicherheit.png)
 
 ---
 

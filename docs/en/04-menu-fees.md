@@ -1,102 +1,115 @@
 # 4. Menu Fees
 
-[← Contribution calculation](03-contribution-calculation.md) · [Contents](README.md) · [Next: Menu SEPA →](05-menu-sepa.md)
+[← Contribution calculation](03-contribution-calculation.md) · [Contents](README.md) · [Next: Menu SEPA →](05-menu-sepa.md) · 🇩🇪 [Deutsch](../de/04-menue-beitraege.md)
 
 ## The start page of the plugin
 
-All functions of the plugin can be reached through the menu at the top of the start page.
+The menu entry *Membership fee* opens the start page. All functions are reached through the menus at the top:
+**Fees**, **SEPA**, **Invoice**, **Tools** and **Help**.
 
-![Plugin menu](../images/en/image15.png)
+Below the menu the current state of the fee calculation is shown: *Total sum*, *Already paid* and *Not yet received*,
+each with the number of members in brackets.
 
-Below the menu you see the current state of the fee calculation: total sum, already paid and not yet received, each
-with the number of members in brackets.
-
-![Start page with the state of the calculation](../images/en/image16.png)
+![Start page of the plugin with the state of the fee calculation](../images/en/05-start-page.png)
 
 ## Menu Fees
 
-![Menu Fees](../images/en/image17.png)
+The menu **Fees** contains the main functions: Remapping, Recalculation, Individual contributions, Contribution
+payments and Membership fee analysis.
 
-The menu **Fees** leads to the main functions of the plugin: remapping, recalculation, individual contributions,
-contribution payments and membership fee analysis.
+<!-- Bild folgt später: ![Menu Fees](../images/en/06-menu-fees.png) -->
 
 ## Remapping
 
-**Remapping** redistributes all members of age-based roles to these roles (see
-[Age-based roles](02-contribution-roles.md#age-based-roles)).
+**Remapping** redistributes all members of age-based roles to these roles according to their age (see
+[Age-based roles](02-contribution-roles.md)).
 
-A preview is shown first.
+A preview with the old and new role of each member is shown first. Only *Save* stores the new role memberships.
 
-![Remapping preview](../images/en/image18.png)
+![Preview of the remapping](../images/en/07-remapping.png)
 
-The new assignments are only stored when you click *Save*.
+> **Note**
+> If the age-based roles have gaps or overlaps, the remapping stops. A missing birthday of a member is reported. If all
+> members are already in the right role, the plugin says that no remapping is needed.
 
 ## Recalculation
 
-**Recalculation** calculates the membership fees again.
+**Recalculation** recalculates the membership fees. The preview shows the new and the previous fee with the fee text
+for each member.
 
-![Recalculation](../images/en/image19.png)
+![Preview of the recalculation with the filter bar](../images/en/08-recalculation.png)
 
-The first call uses default values. You can change them in the filter bar of the preview. Clicking *Recalculation*
-calculates again with the changed values.
+The filter bar lets you change before saving:
 
-The new fees are only stored when you click *Save*.
+| Setting | Values |
+|---|---|
+| Role selection | no selection: all contribution roles; otherwise only the selected roles |
+| Mode | **Standard**: an existing fee (except 0) is not changed · **Overwrite**: existing entries are deleted and replaced · **Add up**: fees are added up and the fee text is extended |
+| Range | **All** members or only members who have **not paid** yet |
+
+Clicking *Recalculation* calculates again with the changed values. Only *Save* stores the new fees. If the page is
+opened again in the same session, it shows the last calculated result; it only calculates anew after a click on
+*Recalculation*.
+
+> **Note**
+> If the calculation is limited to certain roles through the role selection, the mode also applies only to these
+> roles. The role selection can be preset under *→ Preferences – System – Default roll selection*.
 
 ## Individual contributions
 
-**Individual contributions** calculates individual charges (see
-[Individual contributions](02-contribution-roles.md#individual-contributions)). The menu item only appears once the
-module is enabled under *→ Preferences – Membership Fee – Individual contributions*.
+**Individual contributions** calculates individual fees (see
+[Individual contributions](02-contribution-roles.md)). The menu item only appears once the module is enabled under
+*→ Preferences – Roles – Individual contributions* (default: disabled).
 
-A preview is shown first.
+A preview is shown first. Only *Save* stores the new fees.
 
-![Individual contributions preview](../images/en/image20.png)
-
-The new fees are only stored when you click *Save*.
+<!-- Bild folgt später: ![Preview of the individual contributions](../images/en/09-individual-contributions.png) -->
 
 > **Note**
-> Always calculate individual contributions after the fee calculation. The fee text of the individual contributions is
-> appended to an existing fee text.
+> Always calculate individual contributions after the fee calculation. Their fee text is appended to an existing fee
+> text.
 
 ## Contribution payments
 
-When a fee has been paid, record it under **Contribution payments**. The plugin stores the date of payment (paid
-date).
+When a fee has been paid, this is recorded under **Contribution payments** by saving the payment date.
 
-![Contribution payments](../images/en/image21.png)
+![Contribution payments](../images/en/10-contribution-payments.png)
 
-First set the date under *paid on* and select the members who get this date.
-
-![Select members](../images/en/image22.png)
-
-Then save the paid date with the save button.
+1. Use the **Filter** to show all members, only those *with paid-date* or only those *without paid-date*; optionally
+   limit them through the role selection.
+2. Set the date under *paid on*.
+3. Mark the members and click *Save date*. An existing payment date is not overwritten. *Delete date* removes it
+   again.
 
 > **Important**
-> Setting a paid date
-> - deletes an existing due date and
-> - changes the SEPA sequence type from FRST to RCUR.
+> Setting a payment date
+> - deletes an existing due date,
+> - sets the sequence type to RCUR if none was entered so far (i.e. FRST) and a due date was set, and
+> - empties the fields of a mandate change (*Original mandate reference*, *Original IBAN*, *Original bank*).
 
 > **Note**
-> *→ Preferences – Membership Fee – Delete* deletes all paid dates at once.
+> *→ Preferences – Fees – Delete – Paid-date only* deletes all payment dates at once.
 
 ### Payment reminder
 
-If a fee has not been paid, a reminder with a predefined text can be sent by e-mail. Set the text under
-*→ Preferences – Membership Fee – Email notifications – Contribution payments e-mail message*.
+If a fee has not been paid, a reminder can be sent by email with a predefined text. The text is set under
+*→ Preferences – Export & Communication – Email notifications – Contribution payments e-mail message*.
 
-![Contribution payments with e-mail column](../images/en/image23.png)
-
-For this, the view Contribution payments must show at least one column with a profile field of type e-mail (see
-[View definitions](08-preferences.md#view-definitions)). Clicking an e-mail address opens the message module with the
+For this, the view Contribution payments must show at least one column with a profile field of type email (see
+[View definitions](08-preferences.md#view-definitions)). Clicking an email address opens the messages module with the
 predefined text.
 
-![Payment reminder in the message module](../images/en/image24.png)
+<!-- Bild folgt später: ![Payment reminder in the messages module](../images/en/11-payment-reminder.png) -->
 
 ## Membership fee analysis
 
-The **Membership fee analysis** gives a quick overview of the expected membership fees.
+The **Membership fee analysis** gives a quick overview of the expected membership fees, separated into
 
-![Membership fee analysis](../images/en/image25.png)
+- **Members' fees**: from the profile data of the payers (fee, paid, account data) and
+- **Fees of membership roles**: according to the plugin's help text from the entries in the setup, not from the
+  entries of the individual roles in the database.
+
+<!-- Bild folgt später: ![Membership fee analysis](../images/en/12-fee-analysis.png) -->
 
 ---
 

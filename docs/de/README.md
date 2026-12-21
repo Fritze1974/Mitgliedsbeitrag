@@ -2,34 +2,37 @@
 
 🇩🇪 **Deutsch** · 🇬🇧 [English](../en/README.md)
 
-Dieses Handbuch beschreibt Version 7 des Plugins **Mitgliedsbeitrag** für Admidio 6. Es richtet sich an
-Kassierer/innen, Vorstände und Administrator/innen von Admidio.
+Dieses Handbuch beschreibt **Version 7.0.0-beta.5** des Plugins **Mitgliedsbeitrag** (Plugin-ID `membershipfee`)
+für Admidio 6. Es richtet sich an Kassierer/innen, Vorstände und Administrator/innen von Admidio.
 
 **Mitgliedsbeitrag** berechnet Mitgliedsbeiträge anhand der Rollenmitgliedschaften und exportiert sie als
-SEPA-XML-Datei oder als Liste (XLSX, CSV). Eine SEPA-XML-Datei kann das Plugin nicht selbst an eine Bank senden.
-Dazu wird eine Homebanking-Anwendung (z. B. Jameica/Hibiscus) verwendet.
+SEPA-XML-Datei oder als Liste (XLSX, CSV). Eine SEPA-XML-Datei schickt das Plugin nicht selbst an die Bank. Dafür wird
+ein Homebanking-Programm verwendet, z. B. Jameica/Hibiscus.
+
+Die Bilder stammen aus einer Testinstallation mit dem erfundenen **Turnverein Beispielhausen e. V.**. Namen, Adressen,
+IBANs und Beträge sind erfunden. Farben und Schriften sehen in Ihrem Admidio je nach gewähltem Design etwas anders aus.
 
 ## Inhalt
 
-1. [Installation, Update und Entfernen](01-installation.md)
+1. [Installation, Zugriff, Update und Entfernen](01-installation.md)
 2. [Beitragsrollen](02-beitragsrollen.md)
 3. [Beitragsberechnung](03-beitragsberechnung.md)
 4. [Menü Beiträge](04-menue-beitraege.md)
 5. [Menü SEPA](05-menue-sepa.md)
 6. [Menü Rechnung](06-menue-rechnung.md)
-7. [Menü Extras](07-menue-extras.md)
+7. [Menü Extras und Hilfe](07-menue-extras.md)
 8. [Einstellungen](08-einstellungen.md)
-9. [Ablauf einer Beitragsberechnung](09-ablauf.md)
+9. [Ablauf einer Beitragsberechnung und Übersichts-Widget](09-ablauf.md)
 
 ## So funktioniert das Plugin
 
 Beitragsberechnung und Export sind zwei voneinander unabhängige Vorgänge.
 
 1. Zuerst werden anhand der Rollenmitgliedschaften die Beiträge berechnet und in den Profildaten der Mitglieder
-   gespeichert. Die dafür nötigen Profilfelder legt das Plugin bei der Installation an. Nach dem Speichern ist die
+   gespeichert. Die dafür nötigen Profilfelder legt das Plugin beim Aktivieren an. Nach dem Speichern ist die
    Berechnung abgeschlossen. Beitrag, Beitragszeitraum oder Sequenztyp können im Profil eines Mitglieds jederzeit
    nachträglich geändert werden.
-2. Für den Export liest das Plugin die gespeicherten Daten (z. B. Beitrag und Beitragszeitraum) aus den Profilfeldern
+2. Für den Export liest das Plugin die gespeicherten Daten (z. B. Beitrag und Fälligkeitsdatum) aus den Profilfeldern
    aller Mitglieder. Dabei wird nichts neu berechnet. Die Daten können danach als SEPA-XML-Datei oder als Liste (XLSX,
    CSV) exportiert werden.
 
@@ -44,17 +47,43 @@ heißen im weiteren Verlauf **Beitragsrollen**:
 
 Zusätzlich gibt es **Individualbeiträge**, mit denen z. B. Strom- oder Wasserverbrauch berechnet werden kann.
 
+## Wer macht was?
+
+| Wer | Typische Person | Darf |
+|---|---|---|
+| Mitglied der Zugriffsrolle | Kassierer/in, Schatzmeister/in | alle Seiten des Plugins: berechnen, Fälligkeit setzen, exportieren, E-Mails senden |
+| zusätzlich für Einstellungen berechtigt | Kassierer/in ohne Administratorrechte | die Einstellungen über *Extras → Einstellungen* |
+| Administrator/in | Webmaster | Plugin installieren und aktivieren, Einstellungen unter *Administration → Einstellungen → Erweiterungen*, Einrichtung nachholen |
+| jedes angemeldete Mitglied | – | im Übersichts-Widget den eigenen Beitrag und Zahlungsstand sehen |
+
+Wie der Zugriff genau geregelt ist, steht im Kapitel [Installation](01-installation.md#zugriff-und-rollen).
+
+## Begriffe
+
+- **Beitragsrolle** – eine Rolle mit Beitrag und Beitragszeitraum. Nur solche Rollen zählen für die Berechnung.
+- **Zahlungspflichtiger** – die Person, der ein berechneter Beitrag zugeordnet wird; bei Familienrollen ein Mitglied
+  der Familie.
+- **Kontoinhaber** – die Person, der das Konto gehört. Das Feld bleibt leer, wenn das Mitglied selbst Kontoinhaber ist.
+- **Bezahlt-Datum** – kennzeichnet einen bezahlten Beitrag. Es löst Folgeaktionen aus (z. B. FRST wird zu RCUR).
+- **Fälligkeitsdatum** – der Tag, an dem eine Lastschrift eingezogen werden soll. Ohne Fälligkeitsdatum kein Export.
+- **Sequenztyp** – Art der Lastschrift: Erstlastschrift (FRST), Folgelastschrift (RCUR), letzte Lastschrift (FNAL),
+  Einmallastschrift (OOFF).
+- **Mandatsreferenz und Mandatsdatum** – Kennung und Datum der Einzugsermächtigung (SEPA-Mandat) eines Mitglieds.
+- **Gläubiger-Identifikationsnummer** – die Kennung des Vereins als Lastschrift-Einreicher.
+- **Zugriffsrolle** – die Rolle *Zugriff auf das Plugin Mitgliedsbeitrag*, die das Plugin in jeder Organisation
+  anlegt.
+
 ## Schreibweise
 
 Verweise auf Menüpunkte des Plugins sehen so aus: *→ Menü – Menüpunkt*, z. B. *→ Beiträge – Beitragszahlungen*.
 Die Einstellungen des Plugins stehen in den Einstellungen von Admidio unter *Administration → Einstellungen →
 Erweiterungen*, in den Bereichen *Mitgliedsbeitrag: …*. Verweise darauf sehen so aus:
-*→ Einstellungen – Mitgliedsbeitrag – Bereich*, z. B. *→ Einstellungen – Mitgliedsbeitrag – Familienrollen*.
+*→ Einstellungen – Bereich – Karte*, z. B. *→ Einstellungen – Rollen – Familienrollen*.
 
 ## Weitere Informationen
 
 - Quellcode und Versionen: [github.com/rmbinder/Mitgliedsbeitrag](https://github.com/rmbinder/Mitgliedsbeitrag)
-- Änderungen von Version 7: [CHANGELOG.md](https://github.com/rmbinder/Mitgliedsbeitrag/blob/master/CHANGELOG.md)
+- Änderungen von Version 7: [CHANGELOG.md](https://github.com/rmbinder/Mitgliedsbeitrag/blob/v7.0/CHANGELOG.md)
 - Demoversion: [admidiopluginsdemo.r-m-b.de](http://admidiopluginsdemo.r-m-b.de/)
 
 ## Vorwort des Autors

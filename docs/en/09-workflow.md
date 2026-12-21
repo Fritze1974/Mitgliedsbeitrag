@@ -1,13 +1,13 @@
-# 9. Workflow of a fee calculation
+# 9. Workflow of a fee calculation and overview widget
 
-[← Preferences](08-preferences.md) · [Contents](README.md)
+[← Preferences](08-preferences.md) · [Contents](README.md) · 🇩🇪 [Deutsch](../de/09-ablauf.md)
 
 ## Requirements
 
-- The initial settings are made (see [Installation](01-installation.md#initial-settings)).
+- The initial settings are made (see [Installation](01-installation.md#first-basic-settings)).
 - The basic functions have been tested.
 - The contribution roles exist and are recognised by the plugin (*→ Tools – Overview of roles*).
-- The test conditions are set under *→ Preferences – Membership Fee – Tests*.
+- The test conditions are set under *→ Preferences – Fees – Tests*.
 
 ## Outline
 
@@ -17,7 +17,7 @@
    is set.
 3. If more members join during the year, proceed in the same way: calculation, due date, collection, paid date.
 4. At the end of the year, when all fees have been collected, delete the calculated fees, fee texts and due dates under
-   *→ Preferences – Membership Fee – Delete*. Then the first collection of the new year, the full collection, can start.
+   *→ Preferences – Fees – Delete*. Then the first collection of the new year, the full collection, can start.
 
 ## Steps for a new member
 
@@ -35,34 +35,49 @@
     Jameica/Hibiscus).
 11. **Finish**: set the paid date (*→ Fees – Contribution payments*). This changes the sequence type FRST to RCUR.
 
-## Menu Help
-
-**Help** offers short information on each menu item, the link to this manual and information about the version of the
-plugin.
-
-![Menu Help](../images/en/image102.png)
-
 ## Overview widget
 
-On Admidio's overview page every logged-in member sees a box with the current state of their fee: fee, fee text,
-payment method (direct debit with a partly hidden IBAN, or invoice/transfer), paid date and due date.
+On the Admidio overview page every logged-in member sees the current state of **their own** fee in a box of its own:
 
-![Widget on the overview page](../images/en/widget.png)
+- **Fee** and **Contributory text**,
+- **Payment method**: *Direct debit – the fee will be collected* with a partly masked IBAN (e.g.
+  `from account DE89 •••• 3000`) if IBAN, mandate reference and mandate date are entered, otherwise
+  *Pay yourself – by invoice/bank transfer*,
+- **paid on**: the payment date, or a dash while unpaid,
+- the due date if one is set (for direct debit as *Collected on*, otherwise as *Due date*).
 
-Under *Administration → Preferences → Overview extensions* administrators choose whether the widget is shown
+![Widget on the overview page](../images/en/42-widget.png)
 
-- **always**,
-- **only while the fee is unpaid** or
-- **never**.
+Under *Administration → Preferences → Overview extensions* (or in the plugin settings in the plugin manager)
+administrators decide with **Show widget** whether it is shown
 
-Guests never see the widget. Members without an own fee (e.g. honorary members or family members whose fee is paid by
-someone else) do not see it in any mode.
+- **Always**,
+- **Only while the fee is unpaid** (no payment date) or
+- **Never**.
+
+The plugin itself can be used in every case. By default the widget is only released for logged-in users. Members
+without an own fee (e.g. honorary members or family members whose fee is paid by someone else) do not see it in any
+mode.
+
+<!-- Bild folgt später: ![Widget on a smartphone in the dark theme](../images/en/43-widget-mobile-dark.png) -->
 
 ## Where the configuration is stored
 
 All settings are stored in the table `adm_plugin_preferences` of the Admidio database. Other plugins of the same
-author use this table too, e.g. Birthday list, FormFiller, KeyManager, Documents and DeclarationOfMembership. The
-entries of Membership fee start with `PMB`.
+author use this table as well, e.g. Birthday list, FormFiller, KeyManager, Documents and DeclarationOfMembership. The
+entries of Membership fee start with `PMB__`; every organisation has its own entries.
+
+## Default values and languages
+
+Values that the plugin writes to the database come from the language that is active at that moment:
+
+- the default settings (fee text prefix and suffix, family role prefix and description, example bank and account
+  holder, invoice file name, mandate reference prefixes), written at the first start or when a setting is added,
+- the descriptions of the profile fields the plugin creates,
+- the email texts, written when they are first shown.
+
+Once written, a value belongs to the organisation; changing the language later does not change it. The default fee
+text prefix contains the current year. Values that end up in SEPA files only use characters allowed there.
 
 ---
 

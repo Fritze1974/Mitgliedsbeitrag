@@ -1,17 +1,28 @@
 # 8. Preferences
 
-[← Menu Tools](07-menu-tools.md) · [Contents](README.md) · [Next: Workflow of a fee calculation →](09-workflow.md)
+[← Menu Tools](07-menu-tools.md) · [Contents](README.md) · [Next: Workflow of a fee calculation →](09-workflow.md) · 🇩🇪 [Deutsch](../de/08-einstellungen.md)
 
 All settings of the plugin are part of the Admidio preferences under *Administration → Preferences → Extensions*. There
 are five sections: *Membership Fee: Fees*, *Membership Fee: Roles*, *Membership Fee: Export & Communication*,
 *Membership Fee: System* and *Membership Fee: Security*. Each section shows its parts as cards one below the other; each
 card is stored with its own *Save* button.
 
-Only administrators may open the Admidio preferences. Roles that were granted access under *Membership Fee: Security – Access permission for
-preferences* still reach them in the plugin under *→ Tools – Preferences*; administrators no longer see this menu
-item.
+In addition, *Overview extensions* has an entry *Membership fee* with the setting **Show widget**
+(see [Overview widget](09-workflow.md#overview-widget)).
 
-![Plugin preferences](../images/en/preferences.png)
+Only administrators may open the Admidio preferences. Roles that were granted access under
+*Membership Fee: Security – Access permission for preferences* reach them in the plugin under *→ Tools – Preferences*;
+administrators do not see this menu item.
+
+| Section | Cards |
+|---|---|
+| Membership Fee: Fees | Contribution settings, Tests, Delete |
+| Membership Fee: Roles | Age-based roles, Family roles, Multiplier roles, Advanced role editing, Appointment selection, Individual contributions |
+| Membership Fee: Export & Communication | SEPA, Invoice, Email notifications, System notification |
+| Membership Fee: System | Account details, Mandate management, View definitions, Overview widget, Change history, Default roll selection, Uninstall |
+| Membership Fee: Security | Access permission for preferences |
+
+![Sections of the plugin under Preferences → Extensions](../images/en/30-preferences-sections.png)
 
 ## Fees
 
@@ -20,18 +31,16 @@ item.
 General settings for the fee calculation: prefix and suffix of the fee text, proportional fee calculation, rounding
 off the fees, minimum calculated amount, names in the fee text and separators. Each item has a short help text.
 
-![Contribution settings](../images/en/image65.png)
+![Contribution settings](../images/en/31-pref-contribution-settings.png)
 
 ### Tests
 
 Settings for the [tests](07-menu-tools.md#tests). Each test can be enabled separately here. Some tests have their own
 settings. They do not affect the fee calculation.
 
-![Tests](../images/en/image67.png)
+<!-- Bild folgt später: ![Tests](../images/en/32-pref-tests.png) -->
 
 **Role membership (age-based roles)**: choose which gradings are left out of the test.
-
-![Test role membership (age-based roles)](../images/en/image68.png)
 
 **Role membership (mandatory)**: select all contribution roles of which a member must belong to at least one. Mark all
 possible roles.
@@ -39,24 +48,16 @@ possible roles.
 Example: a member must be either in an age-based role **or** in a family role **or** in the role honorary members.
 Then mark *Age-based roles*, *Family roles* and *Honorary members*.
 
-![Test role membership (mandatory)](../images/en/image69.png)
-
 **Role membership (exclusion)**: choose which contribution roles exclude each other. If a member must not be in an
 age-based role and a family role at the same time (double fee), mark *Age-based roles ./. Family roles*.
 
-![Test role membership (exclusion)](../images/en/image70.png)
-
 **Category selection** chooses the categories whose roles a member must basically belong to in order to be included
 in the role membership tests. Without a selection this option has no effect.
-
-![Category selection](../images/en/image71.png)
 
 **Family roles**: the test conditions for family roles. Each family role prefix can have its own condition in the
 format `from*to:count`. Separate several conditions with a semicolon. The test checks whether a member of a family role
 should not be in a family role with this prefix because of their age. All tests refer to the reference date of the
 age-based roles.
-
-![Test family roles](../images/en/image72.png)
 
 Examples of test conditions:
 
@@ -116,14 +117,20 @@ In short: a lot of work to set up, after that it almost runs by itself.
 
 **Further tests**: account details, mandate management, IBAN test and BIC test are simply enabled or disabled.
 
-![Further tests](../images/en/image73.png)
-
 ### Delete
 
-**Delete** removes entries such as fee, fee text, paid date or due date from the database, e.g. *Delete all* at the
-end of a fee year.
+**Delete** removes fee, fee text, payment date or due date from the database. Each option shows the number of members
+concerned.
 
-![Delete](../images/en/image74.png)
+| Option | deletes |
+|---|---|
+| Delete all | all fees with fee text and payment date, e.g. at the end of a fee year |
+| With paid-date | only the fees (with fee text and payment date) that have a payment date |
+| Without paid-date | only the fees (with fee text) that have no payment date |
+| Paid-date only | only the payment date |
+| Duedate only | only the due date |
+
+![Delete](../images/en/33-pref-delete.png)
 
 ## Roles
 
@@ -131,28 +138,20 @@ end of a fee year.
 
 Month offset and separators of the [age-based roles](02-contribution-roles.md#age-based-roles).
 
-![Age-based roles: month offset](../images/en/image75.png)
-
-![Age-based roles: separators](../images/en/image76.png)
-
 ### Family roles
 
 Prefix, fee, fee period and description of the [family roles](02-contribution-roles.md#family-roles).
 
-![Family roles](../images/en/image77.png)
+![Family roles](../images/en/34-pref-family-roles.png)
 
 ### Multiplier roles
 
 Set one or more family roles as [multiplier roles](02-contribution-roles.md#multiplier-roles).
 
-![Multiplier roles](../images/en/image78.png)
-
 ### Advanced role editing
 
 Edit fee, fee period and description of the contribution roles (except family roles). Only here can a fee with
 decimals or a negative fee be entered. This is not possible under *Groups & roles*.
-
-![Advanced role editing](../images/en/image79.png)
 
 ### Appointment selection
 
@@ -163,67 +162,60 @@ have a fee or a fee period.
 **Appointment selection** gives the selected events a fee of 0 and the fee period *one-off*. The plugin then
 recognises them as contribution roles, and the fee can be entered under *Advanced role editing*.
 
-![Appointment selection](../images/en/image80.png)
-
 ### Individual contributions
 
 Enable the module [Individual contributions](02-contribution-roles.md#individual-contributions) and add the
 configurations here.
 
-![Individual contributions](../images/en/image81.png)
-
-Examples of basic and consumption amounts for water and electricity:
-
-![Water basic charge](../images/en/image82.png)
-
-![Water consumption](../images/en/image83.png)
-
-![Electricity basic charge](../images/en/image84.png)
-
-![Electricity consumption](../images/en/image85.png)
+<!-- Bild folgt später: ![Individual contributions with basic and consumption amount](../images/en/35-pref-individual-contributions.png) -->
 
 ## Export & Communication
 
 ### SEPA
 
-File names and formats of SEPA XML file, control file and pre-notification, and the setting *Due date for all*.
+| Setting | Default |
+|---|---|
+| XML file name (without extension) | `sepa` |
+| XML file format | `pain.008.001.08` (alternative: `pain.008.001.02`) |
+| Control file name and control file type | XLSX or CSV |
+| Pre-notification export file name and file type | XLSX or CSV |
+| Due date for all | off; allows a due date without IBAN and mandate data |
 
-![SEPA](../images/en/image86.png)
+File names are entered without extension. The plugin appends due date and sequence type, e.g.
+`sepa_2026-03-01-RCUR.xml`.
+
+![SEPA with the format of the XML file](../images/en/36-pref-sepa.png)
 
 ### Invoice
 
 File name and file type for the export of the invoice details.
 
-![Invoice](../images/en/image87.png)
-
 ### Email notifications
 
-The texts for payment reminder, pre-notification and payment request. Each text consists of subject and content,
+The texts for payment reminder (*Contribution payments e-mail message*), pre-notification and payment request
+(*Invoice e-mail text*). The default texts come from the language active when they are first shown. Each text consists of subject and content,
 separated by the placeholders `#subject#` and `#content#`. The other placeholders are listed in the description on
 the page.
 
-![Email notifications, placeholders](../images/en/image88.png)
-
-![Email notifications, texts](../images/en/image89.png)
+<!-- Bild folgt später: ![Email notifications](../images/en/37-pref-email.png) -->
 
 ### System notification
 
 Admidio sends notifications when profiles change. Working with the plugin (e.g. a recalculation) can create a great
 many of them. They can be suspended here for the plugin.
 
-![System notification](../images/en/image90.png)
-
 ## System
 
 ### Account details
 
-The bank details of the club as creditor.
+The bank details of the club: IBAN, BIC, bank, payee and creditor's identification number. They
+are preset with placeholders (*Sample Club*, *Sample Bank*, IBAN `DE123456789`, BIC `ABCDEFGH`, creditor ID
+`DE98ZZZ09999999999`; the names come from the language active at the first start), which must be replaced before the
+first export.
 
-![Account details](../images/en/image91.png)
+![Account details of the club](../images/en/38-pref-account-details.png)
 
 The link *Change of mandate* records a change of mandate of the creditor.
-
-![Change of mandate of the creditor](../images/en/image92.png)
 
 > **Note**
 > A change of mandate is required if mandate data have changed since the last collection.
@@ -232,7 +224,7 @@ The link *Change of mandate* records a change of mandate of the creditor.
 
 Set how the mandate reference is built.
 
-![Mandate management](../images/en/image93.png)
+![Mandate management](../images/en/39-pref-mandate-management.png)
 
 > **Note**
 > A mandate reference should not be changed once it has been created. If it is changed anyway, a change of mandate is
@@ -262,27 +254,21 @@ A mandate reference has three sections. The minimum length is set in the prefere
 Set the columns (profile fields) of the views *Contribution payments*, *Mandate management*, *Due date* and
 *Invoice*.
 
-![View definitions](../images/en/image94.png)
-
-![Columns of a view](../images/en/image95.png)
+<!-- Bild folgt später: ![View definitions](../images/en/40-pref-view-definitions.png) -->
 
 ### Overview widget
 
-The widget on Admidio's overview page. Whether and when it is shown is set in the Admidio preferences; the button
-leads there directly. See [Workflow](09-workflow.md#overview-widget).
+The widget on Admidio's overview page. Whether and when it is shown is set in the Admidio preferences (*Overview
+extensions*); the button *Open widget settings* leads there directly. See [Workflow](09-workflow.md#overview-widget).
 
 ### Change history
 
 Admidio logs every change of profile data. Working with the plugin (e.g. a recalculation) can make the log grow a lot.
 Logging can be suspended here for the plugin.
 
-![Change history](../images/en/image96.png)
+### Default roll selection
 
-### Default role selection
-
-Preset a role selection for some pages (e.g. recalculation, contribution payments or generate membership numbers).
-
-![Default role selection](../images/en/image97.png)
+Preset the *Role selection* for the pages Recalculation, Contribution payments, Due date and Generate membership numbers.
 
 ### Uninstall
 
@@ -293,12 +279,13 @@ Uninstall deletes in the **current organisation**
 - the e-mail texts and
 - the profile fields and categories of the plugin with all data stored in them
 
-and then disables the plugin for this organisation. Profile fields still used by another organisation are kept. After
+and then disables the plugin for this organisation. The menu entry is kept. Profile fields and categories still used by
+another organisation (e.g. the account data) are kept as well. After
 the confirmation the plugin lists everything that was deleted.
 
-The plugin itself is removed under *Administration → Extensions* (see [Removal](01-installation.md#removal)).
+The plugin itself is removed under *Administration → Extensions* (see [Removing](01-installation.md#removing)).
 
-![Uninstall](../images/en/image98.png)
+<!-- Bild folgt später: ![Uninstall](../images/en/41-pref-uninstall.png) -->
 
 > **Attention**
 > Deleted member data (e.g. IBAN or membership number) cannot be restored!
@@ -307,9 +294,14 @@ The plugin itself is removed under *Administration → Extensions* (see [Removal
 
 ### Access permission for preferences
 
-In addition to the role *Administrator*, more roles can be allowed to use the preferences here.
+In addition to the role *Administrator*, more roles can be allowed to use the preferences here. The active roles of the
+organisation can be chosen, without the participant roles of events.
 
-![Access permission for preferences](../images/en/image101.png)
+**Allow in child organizations** is only shown to administrators of the parent organisation. If it is switched on,
+administrators of child organisations may enable the plugin for their organisation (see
+[Several organisations](01-installation.md#several-organisations)). Default: off.
+
+![Access permission for preferences](../images/en/03-pref-security.png)
 
 ---
 

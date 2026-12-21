@@ -1,6 +1,6 @@
 # 3. Contribution calculation
 
-[← Contribution roles](02-contribution-roles.md) · [Contents](README.md) · [Next: Menu Fees →](04-menu-fees.md)
+[← Contribution roles](02-contribution-roles.md) · [Contents](README.md) · [Next: Menu Fees →](04-menu-fees.md) · 🇩🇪 [Deutsch](../de/03-beitragsberechnung.md)
 
 ## Fee and fee period
 
@@ -20,7 +20,7 @@ the **proportional fee calculation**.
 If a member joins or leaves a role during the year, the fee is calculated proportionally.
 
 - When **leaving**, the end of the role membership counts.
-- When **joining**, depending on the setting (*→ Preferences – Membership Fee – Contribution settings – Calculation of
+- When **joining**, depending on the setting (*→ Preferences – Fees – Contribution settings – Calculation of
   proportional membership fee*), either the date of joining or the start of the role membership counts.
 
 | Fee period | Charged | Examples |

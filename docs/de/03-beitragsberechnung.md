@@ -1,6 +1,6 @@
 # 3. Beitragsberechnung
 
-[← Beitragsrollen](02-beitragsrollen.md) · [Inhalt](README.md) · [Weiter: Menü Beiträge →](04-menue-beitraege.md)
+[← Beitragsrollen](02-beitragsrollen.md) · [Inhalt](README.md) · [Weiter: Menü Beiträge →](04-menue-beitraege.md) · 🇬🇧 [English](../en/03-contribution-calculation.md)
 
 ## Beitrag und Beitragszeitraum
 
@@ -22,7 +22,7 @@ Tritt ein Mitglied während des Jahres einer Rolle bei oder endet seine Mitglied
 Jahres, wird der Beitrag anteilig berechnet.
 
 - Beim **Austritt** zählt das Ende der Rollenmitgliedschaft.
-- Beim **Beitritt** zählt je nach Einstellung (*→ Einstellungen – Mitgliedsbeitrag – Beitragseinstellungen – Anteilige
+- Beim **Beitritt** zählt je nach Einstellung (*→ Einstellungen – Beiträge – Beitragseinstellungen – Anteilige
   Beitragsberechnung*) das Beitrittsdatum oder der Beginn der Rollenmitgliedschaft.
 
 | Beitragszeitraum | Berechnet wird | Beispiele |

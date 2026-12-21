@@ -1,44 +1,44 @@
 # 6. Menu Invoice
 
-[← Menu SEPA](05-menu-sepa.md) · [Contents](README.md) · [Next: Menu Tools →](07-menu-tools.md)
+[← Menu SEPA](05-menu-sepa.md) · [Contents](README.md) · [Next: Menu Tools →](07-menu-tools.md) · 🇩🇪 [Deutsch](../de/06-menue-rechnung.md)
 
-![Menu Invoice](../images/en/image42.png)
-
-If a fee is not collected by SEPA direct debit, the menu **Invoice** creates files with data for invoices. It can also
-send payment requests by e-mail.
+If a fee is not collected by SEPA direct debit, the menu **Invoice** creates files with data for invoices. Payment
+requests can also be sent by email.
 
 ## Invoice details
 
 > **Note**
-> Only members **without** an IBAN are listed here.
+> Only members with a fee but **without** an IBAN are listed here.
 
-![Invoice details](../images/en/image44.png)
+![View Invoice details](../images/en/21-invoice-details.png)
 
-The columns (profile fields) are set under *→ Preferences – Membership Fee – View definitions*. The columns **E-mail** and the
-account holder's e-mail should always be shown.
+The columns (profile fields) shown are set under *→ Preferences – System – View definitions*. The columns **Email**
+and **AccHolder's e-mail** should always be shown. The **Filter** shows all members, only those with or only those
+without an email address.
 
 ### Export
 
-*Export* creates a file (XLSX or CSV) with data for mail merge from the **selected members**. Its structure is fixed.
+*Export* creates a file with data for mail merge from the **marked members**. File name and file type (XLSX or CSV)
+are set under *→ Preferences – Export & Communication – Invoice*. The structure of the file is fixed.
 
-### E-mail
+### Email
+
+*Email* opens the messages module for the marked members with the text from
+*→ Preferences – Export & Communication – Email notifications – Invoice e-mail text*.
 
 > **Note**
-> Admidio can have any number of e-mail profile fields. When sending with the checkboxes and *E-mail*, the plugin
-> first checks for an e-mail address of the account holder and sends to it. Otherwise it sends to the member's normal
-> e-mail address. Other addresses are not used.
+> Admidio can have any number of email profile fields. When sending through the checkboxes and *Email*, the plugin
+> first checks whether there is an email address of the account holder and sends to it. Otherwise it sends to the
+> member's normal email address. Further addresses are not used.
 >
-> Further e-mail addresses can be shown as columns under *→ Preferences – Membership Fee – View definitions – Invoice*. They
-> can then be used with the envelope icon.
+> Further email addresses can be shown as columns under *→ Preferences – System – View definitions – Invoice*. Then
+> they can be used through the envelope icon.
 
-**Example: e-mail to several selected members**
+- **One member marked:** the message goes to one person only; the text already contains the real data.
+- **Several members marked:** the text contains placeholders. They are replaced for each person only when the message
+  is sent.
 
-![Several members selected](../images/en/image47.png)
-
-![Message to several members](../images/en/image48.png)
-
-The text contains placeholders. They are replaced for each person when the message is sent. If only one member is
-selected, the text already contains the real values.
+<!-- Bild folgt später: ![Payment request in the messages module](../images/en/22-invoice-mail.png) -->
 
 ---
 
