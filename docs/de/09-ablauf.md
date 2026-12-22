@@ -66,7 +66,7 @@ Das Plugin selbst bleibt in jedem Fall nutzbar. Standardmäßig ist das Widget n
 freigegeben. Mitglieder ohne eigenen Beitrag (z. B. Ehrenmitglieder oder Familienmitglieder, deren Beitrag eine andere
 Person zahlt) sehen es in keinem Modus.
 
-<!-- Bild folgt später: ![Widget auf dem Smartphone im dunklen Design](../images/de/43-widget-mobil-dunkel.png) -->
+![Widget auf dem Smartphone](../images/de/43-widget-mobil.png)
 
 ## Speicherung der Konfiguration
 

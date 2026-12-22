@@ -5,7 +5,7 @@
 Im Menü **SEPA** sind alle Funktionen für die Lastschrift zusammengefasst: Fälligkeitsdatum, Export,
 Vorabinformation, Mandatsreferenzen erzeugen und Mandate bearbeiten.
 
-<!-- Bild folgt später: ![Menü SEPA](../images/de/13-menue-sepa.png) -->
+![Menü SEPA](../images/de/13-menue-sepa.png)
 
 > **Wichtiger Hinweis**
 > Fälligkeitsdatum, Export und Vorabinformation setzen eine abgeschlossene Beitragsberechnung voraus.
@@ -123,7 +123,7 @@ Den Nachrichtentext mit Platzhaltern legen Sie unter
 - **Mehrere Mitglieder markiert:** Der Text enthält Platzhalter. Sie werden für jede Person erst beim Abschicken
   ersetzt.
 
-<!-- Bild folgt später: ![Nachricht an mehrere Mitglieder mit Platzhaltern](../images/de/17-vorabinformation-mail.png) -->
+![Nachricht an mehrere Mitglieder mit Platzhaltern](../images/de/17-vorabinformation-mail.png)
 
 ## Mandatsreferenzen erzeugen
 
@@ -146,7 +146,7 @@ Unter **Mandate bearbeiten** wird ein Mandatsdatum gesetzt oder eine Mandatsänd
   oder nur die ohne Mandatsdatum.
 - **Mandatsänderung:** über das Bearbeiten-Symbol in der Zeile des Mitglieds.
 
-<!-- Bild folgt später: ![Mandatsänderung eines Zahlungspflichtigen](../images/de/20-mandatsaenderung.png) -->
+![Mandatsänderung eines Zahlungspflichtigen](../images/de/20-mandatsaenderung.png)
 
 > **Hinweis**
 > Eine Mandatsänderung ist nötig, wenn sich Mandatsdaten seit dem letzten Einzug geändert haben, z. B. eine neue IBAN

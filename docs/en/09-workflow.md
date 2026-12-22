@@ -59,7 +59,7 @@ The plugin itself can be used in every case. By default the widget is only relea
 without an own fee (e.g. honorary members or family members whose fee is paid by someone else) do not see it in any
 mode.
 
-<!-- Bild folgt später: ![Widget on a smartphone in the dark theme](../images/en/43-widget-mobile-dark.png) -->
+![Widget on a smartphone](../images/en/43-widget-mobile.png)
 
 ## Where the configuration is stored
 

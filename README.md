@@ -49,7 +49,7 @@ Full manual with pictures: [English](docs/en/README.md) · [Deutsch](docs/de/REA
   and its own access role.
 
 The plugin does not send a SEPA XML file to the bank itself. Use a home banking program for that, e.g.
-Jameica/Hibiscus.
+Jameica/Hibiscus. Some banks also accept the file on a USB stick.
 
 ## Requirements
 

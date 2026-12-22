@@ -115,7 +115,7 @@ führt nötige Update-Schritte aus. Einstellungen und Daten bleiben erhalten.
   Plugin benutzt sie mit (derzeit *cashbook*). Admidio zeigt vor dem Entfernen an, welcher Fall gilt. Lässt sich eine
   Zugriffsrolle nicht löschen, schreibt das Plugin das ins Protokoll von Admidio.
 
-<!-- Bild folgt später: ![Rückfrage beim Entfernen im Plugin-Manager](../images/de/04-entfernen-hinweis.png) -->
+![Rückfrage beim Entfernen im Plugin-Manager](../images/de/04-entfernen-hinweis.png)
 
 > **Achtung**
 > Gelöschte Mitgliederdaten (z. B. IBAN oder Mitgliedsnummer) können nicht wiederhergestellt werden. Vorher die

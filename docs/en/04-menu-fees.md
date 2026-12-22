@@ -17,7 +17,7 @@ each with the number of members in brackets.
 The menu **Fees** contains the main functions: Remapping, Recalculation, Individual contributions, Contribution
 payments and Membership fee analysis.
 
-<!-- Bild folgt später: ![Menu Fees](../images/en/06-menu-fees.png) -->
+![Menu Fees](../images/en/06-menu-fees.png)
 
 ## Remapping
 
@@ -63,7 +63,7 @@ opened again in the same session, it shows the last calculated result; it only c
 
 A preview is shown first. Only *Save* stores the new fees.
 
-<!-- Bild folgt später: ![Preview of the individual contributions](../images/en/09-individual-contributions.png) -->
+![Preview of the individual contributions](../images/en/09-individual-contributions.png)
 
 > **Note**
 > Always calculate individual contributions after the fee calculation. Their fee text is appended to an existing fee
@@ -99,7 +99,7 @@ For this, the view Contribution payments must show at least one column with a pr
 [View definitions](08-preferences.md#view-definitions)). Clicking an email address opens the messages module with the
 predefined text.
 
-<!-- Bild folgt später: ![Payment reminder in the messages module](../images/en/11-payment-reminder.png) -->
+![Payment reminder in the messages module](../images/en/11-payment-reminder.png)
 
 ## Membership fee analysis
 
@@ -109,7 +109,7 @@ The **Membership fee analysis** gives a quick overview of the expected membershi
 - **Fees of membership roles**: according to the plugin's help text from the entries in the setup, not from the
   entries of the individual roles in the database.
 
-<!-- Bild folgt später: ![Membership fee analysis](../images/en/12-fee-analysis.png) -->
+![Membership fee analysis](../images/en/12-fee-analysis.png)
 
 ---
 

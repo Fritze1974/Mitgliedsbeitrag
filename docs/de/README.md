@@ -7,7 +7,7 @@ für Admidio 6. Es richtet sich an Kassierer/innen, Vorstände und Administrator
 
 **Mitgliedsbeitrag** berechnet Mitgliedsbeiträge anhand der Rollenmitgliedschaften und exportiert sie als
 SEPA-XML-Datei oder als Liste (XLSX, CSV). Eine SEPA-XML-Datei schickt das Plugin nicht selbst an die Bank. Dafür wird
-ein Homebanking-Programm verwendet, z. B. Jameica/Hibiscus.
+ein Homebanking-Programm verwendet, z. B. Jameica/Hibiscus. Manche Banken nehmen die Datei auch per USB-Stick an.
 
 Die Bilder stammen aus einer Testinstallation mit dem erfundenen **Turnverein Beispielhausen e. V.**. Namen, Adressen,
 IBANs und Beträge sind erfunden. Farben und Schriften sehen in Ihrem Admidio je nach gewähltem Design etwas anders aus.

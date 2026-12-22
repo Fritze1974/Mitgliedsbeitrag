@@ -38,7 +38,7 @@ are set under *→ Preferences – Export & Communication – Invoice*. The stru
 - **Several members marked:** the text contains placeholders. They are replaced for each person only when the message
   is sent.
 
-<!-- Bild folgt später: ![Payment request in the messages module](../images/en/22-invoice-mail.png) -->
+![Payment request in the messages module](../images/en/22-invoice-mail.png)
 
 ---
 

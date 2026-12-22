@@ -39,7 +39,7 @@ vorgegeben.
 - **Mehrere Mitglieder markiert:** Der Text enthält Platzhalter. Sie werden für jede Person erst beim Abschicken
   ersetzt.
 
-<!-- Bild folgt später: ![Zahlungsaufforderung im Nachrichtenmodul](../images/de/22-rechnung-mail.png) -->
+![Zahlungsaufforderung im Nachrichtenmodul](../images/de/22-rechnung-mail.png)
 
 ---
 

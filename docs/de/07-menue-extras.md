@@ -5,7 +5,7 @@
 Über das Menü **Extras** erreichen Sie alle weiteren Verwaltungsaufgaben: Mitgliedsnummern erzeugen, Familienrollen
 aktualisieren, Kopieren, Prüfungen und Rollenübersicht.
 
-<!-- Bild folgt später: ![Menü Extras](../images/de/23-menue-extras.png) -->
+![Menü Extras](../images/de/23-menue-extras.png)
 
 > **Hinweis**
 > Die Einstellungen stehen in den Einstellungen von Admidio unter *Administration → Einstellungen → Erweiterungen*.
@@ -36,7 +36,7 @@ in *→ Einstellungen – Rollen – Familienrollen* ab.
 Nach dem Aufruf erscheint zuerst eine Voransicht. Unterschiede sind fett hervorgehoben. Erst mit *Speichern* werden
 die neuen Daten gespeichert.
 
-<!-- Bild folgt später: ![Voransicht Familienrollen aktualisieren](../images/de/25-familienrollen-aktualisieren.png) -->
+![Voransicht Familienrollen aktualisieren](../images/de/25-familienrollen-aktualisieren.png)
 
 ## Kopieren
 
@@ -48,7 +48,7 @@ die neuen Daten gespeichert.
 
 Profilfelder mit unterschiedlichem Datentyp (z. B. Datum und Text) lassen sich nicht kopieren.
 
-<!-- Bild folgt später: ![Kopieren von Profildaten](../images/de/26-kopieren.png) -->
+![Kopieren von Profildaten](../images/de/26-kopieren.png)
 
 ## Prüfungen
 
@@ -86,6 +86,12 @@ unter *→ Einstellungen – Beiträge – Prüfungen* aktiviert oder deaktivier
 
 ![Ergebnis der Prüfungen](../images/de/27-pruefungen.png)
 
+Beispiele für nicht erfüllte Prüfbedingungen:
+
+![Rollenmitgliedschaft (Pflicht) mit Mitgliedern ohne Pflichtrolle](../images/de/54-pruefungen-pflicht.png)
+
+![Mandatsverwaltung und BIC-Test mit gefundenen Fehlern](../images/de/53-pruefungen-fehler.png)
+
 ## Rollenübersicht
 
 Die **Rollenübersicht** zeigt alle Beitragsrollen mit der Anzahl ihrer Mitglieder. Hier sehen Sie auch, ob das
@@ -102,7 +108,7 @@ Unter **Hilfe** gibt es
 - **Dokumentation**: dieses Handbuch (bei deutscher Oberfläche auf Deutsch, sonst auf Englisch),
 - **Über Mitgliedsbeitrag**: Name, Version und Stand des Plugins.
 
-<!-- Bild folgt später: ![Menü Hilfe](../images/de/29-menue-hilfe.png) -->
+![Menü Hilfe](../images/de/29-menue-hilfe.png)
 
 ---
 

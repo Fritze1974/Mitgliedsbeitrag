@@ -17,7 +17,7 @@ Unter dem Menü steht der aktuelle Stand der Beitragsberechnung: *Gesamtsumme*, 
 Über das Menü **Beiträge** erreichen Sie die Hauptfunktionen: Neuzuordnung, Neuberechnung, Individualbeiträge,
 Beitragszahlungen und Beitragsanalyse.
 
-<!-- Bild folgt später: ![Menü Beiträge](../images/de/06-menue-beitraege.png) -->
+![Menü Beiträge](../images/de/06-menue-beitraege.png)
 
 ## Neuzuordnung
 
@@ -65,7 +65,7 @@ gerechnet wird erst nach einem Klick auf *Neuberechnung*.
 
 Nach dem Aufruf erscheint zuerst eine Voransicht. Erst mit *Speichern* werden die neuen Beiträge gespeichert.
 
-<!-- Bild folgt später: ![Voransicht der Individualbeiträge](../images/de/09-individualbeitraege.png) -->
+![Voransicht der Individualbeiträge](../images/de/09-individualbeitraege.png)
 
 > **Hinweis**
 > Individualbeiträge immer erst nach der Beitragsberechnung berechnen. Der Beitragstext der Individualbeiträge wird an
@@ -104,7 +104,7 @@ Dazu muss in der Ansicht Beitragszahlungen mindestens eine Spalte mit einem Prof
 werden (siehe [Ansichtsdefinitionen](08-einstellungen.md#ansichtsdefinitionen)). Ein Klick auf eine E-Mail-Adresse
 öffnet das Nachrichtenmodul mit dem vordefinierten Text.
 
-<!-- Bild folgt später: ![Zahlungserinnerung im Nachrichtenmodul](../images/de/11-zahlungserinnerung.png) -->
+![Zahlungserinnerung im Nachrichtenmodul](../images/de/11-zahlungserinnerung.png)
 
 ## Beitragsanalyse
 
@@ -114,7 +114,7 @@ Die **Beitragsanalyse** gibt einen schnellen Überblick über die zu erwartenden
 - **Beiträgen der Beitragsrollen**: laut Hilfetext des Plugins aus den Einträgen im Setup, nicht aus den Einträgen
   der einzelnen Rollen in der Datenbank.
 
-<!-- Bild folgt später: ![Beitragsanalyse](../images/de/12-beitragsanalyse.png) -->
+![Beitragsanalyse](../images/de/12-beitragsanalyse.png)
 
 ---
 

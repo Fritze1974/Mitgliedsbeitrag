@@ -38,7 +38,7 @@ off the fees, minimum calculated amount, names in the fee text and separators. E
 Settings for the [tests](07-menu-tools.md#tests). Each test can be enabled separately here. Some tests have their own
 settings. They do not affect the fee calculation.
 
-<!-- Bild folgt später: ![Tests](../images/en/32-pref-tests.png) -->
+![Tests](../images/en/32-pref-tests.png)
 
 **Role membership (age-based roles)**: choose which gradings are left out of the test.
 
@@ -138,6 +138,8 @@ concerned.
 
 Month offset and separators of the [age-based roles](02-contribution-roles.md#age-based-roles).
 
+![Age-based roles](../images/en/44-pref-age-based-roles.png)
+
 ### Family roles
 
 Prefix, fee, fee period and description of the [family roles](02-contribution-roles.md#family-roles).
@@ -148,10 +150,14 @@ Prefix, fee, fee period and description of the [family roles](02-contribution-ro
 
 Set one or more family roles as [multiplier roles](02-contribution-roles.md#multiplier-roles).
 
+![Multiplier roles](../images/en/45-pref-multiplier-roles.png)
+
 ### Advanced role editing
 
 Edit fee, fee period and description of the contribution roles (except family roles). Only here can a fee with
 decimals or a negative fee be entered. This is not possible under *Groups & roles*.
+
+![Advanced role editing](../images/en/46-pref-advanced-role-editing.png)
 
 ### Appointment selection
 
@@ -162,12 +168,14 @@ have a fee or a fee period.
 **Appointment selection** gives the selected events a fee of 0 and the fee period *one-off*. The plugin then
 recognises them as contribution roles, and the fee can be entered under *Advanced role editing*.
 
+![Appointment selection](../images/en/47-pref-appointment-selection.png)
+
 ### Individual contributions
 
 Enable the module [Individual contributions](02-contribution-roles.md#individual-contributions) and add the
 configurations here.
 
-<!-- Bild folgt später: ![Individual contributions with basic and consumption amount](../images/en/35-pref-individual-contributions.png) -->
+![Individual contributions with basic and consumption amount](../images/en/35-pref-individual-contributions.png)
 
 ## Export & Communication
 
@@ -190,6 +198,8 @@ File names are entered without extension. The plugin appends due date and sequen
 
 File name and file type for the export of the invoice details.
 
+![Invoice](../images/en/48-pref-invoice.png)
+
 ### Email notifications
 
 The texts for payment reminder (*Contribution payments e-mail message*), pre-notification and payment request
@@ -197,12 +207,14 @@ The texts for payment reminder (*Contribution payments e-mail message*), pre-not
 separated by the placeholders `#subject#` and `#content#`. The other placeholders are listed in the description on
 the page.
 
-<!-- Bild folgt später: ![Email notifications](../images/en/37-pref-email.png) -->
+![Email notifications](../images/en/37-pref-email.png)
 
 ### System notification
 
 Admidio sends notifications when profiles change. Working with the plugin (e.g. a recalculation) can create a great
 many of them. They can be suspended here for the plugin.
+
+![System notification](../images/en/49-pref-system-notification.png)
 
 ## System
 
@@ -219,6 +231,8 @@ The link *Change of mandate* records a change of mandate of the creditor.
 
 > **Note**
 > A change of mandate is required if mandate data have changed since the last collection.
+
+![Change of mandate of the creditor](../images/en/50-payee-mandate-change.png)
 
 ### Mandate management
 
@@ -254,7 +268,7 @@ A mandate reference has three sections. The minimum length is set in the prefere
 Set the columns (profile fields) of the views *Contribution payments*, *Mandate management*, *Due date* and
 *Invoice*.
 
-<!-- Bild folgt später: ![View definitions](../images/en/40-pref-view-definitions.png) -->
+![View definitions](../images/en/40-pref-view-definitions.png)
 
 ### Overview widget
 
@@ -266,9 +280,13 @@ extensions*); the button *Open widget settings* leads there directly. See [Workf
 Admidio logs every change of profile data. Working with the plugin (e.g. a recalculation) can make the log grow a lot.
 Logging can be suspended here for the plugin.
 
+![Change history](../images/en/51-pref-change-history.png)
+
 ### Default roll selection
 
 Preset the *Role selection* for the pages Recalculation, Contribution payments, Due date and Generate membership numbers.
+
+![Default roll selection](../images/en/52-pref-default-role-selection.png)
 
 ### Uninstall
 
@@ -285,7 +303,7 @@ the confirmation the plugin lists everything that was deleted.
 
 The plugin itself is removed under *Administration → Extensions* (see [Removing](01-installation.md#removing)).
 
-<!-- Bild folgt später: ![Uninstall](../images/en/41-pref-uninstall.png) -->
+![Uninstall](../images/en/41-pref-uninstall.png)
 
 > **Attention**
 > Deleted member data (e.g. IBAN or membership number) cannot be restored!

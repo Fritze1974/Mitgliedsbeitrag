@@ -7,7 +7,7 @@ Admidio 6. It is meant for treasurers, boards and Admidio administrators.
 
 **Membership fee** calculates membership fees from role memberships and exports them as a SEPA XML file or as a list
 (XLSX, CSV). The plugin does not send a SEPA XML file to the bank itself. Use a home banking program for that, e.g.
-Jameica/Hibiscus.
+Jameica/Hibiscus. Some banks also accept the file on a USB stick.
 
 The pictures were taken in a test installation with the invented **Turnverein Beispielhausen e. V.**. Names,
 addresses, IBANs and amounts are invented. Colours and fonts in your Admidio may look slightly different depending on

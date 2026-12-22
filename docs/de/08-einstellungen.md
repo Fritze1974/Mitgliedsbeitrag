@@ -38,7 +38,7 @@ Punkt hat einen kurzen Hilfetext.
 Einstellungen für die [Prüfungen](07-menue-extras.md#prüfungen). Jede Prüfung kann hier einzeln aktiviert werden.
 Manche Prüfungen haben eigene Einstellungen. Sie wirken sich nicht auf die Beitragsberechnung aus.
 
-<!-- Bild folgt später: ![Prüfungen](../images/de/32-einst-pruefungen.png) -->
+![Prüfungen](../images/de/32-einst-pruefungen.png)
 
 **Rollenmitgliedschaft (Altersgestaffelte Rollen)**: Hier wird gewählt, welche Staffelungen nicht in die Prüfung
 einbezogen werden.
@@ -142,6 +142,8 @@ jeder Option steht die Anzahl der betroffenen Mitglieder.
 
 Monatsversatz und Trennzeichen der [altersgestaffelten Rollen](02-beitragsrollen.md#altersgestaffelte-rollen).
 
+![Altersgestaffelte Rollen](../images/de/44-einst-altersgestaffelte-rollen.png)
+
 ### Familienrollen
 
 Präfix, Beitrag, Beitragszeitraum und Beschreibung der [Familienrollen](02-beitragsrollen.md#familienrollen).
@@ -153,11 +155,15 @@ Präfix, Beitrag, Beitragszeitraum und Beschreibung der [Familienrollen](02-beit
 Hier werden eine oder mehrere Familienrollen als
 [Multiplikatorrollen](02-beitragsrollen.md#multiplikatorrollen) festgelegt.
 
+![Multiplikatorrollen](../images/de/45-einst-multiplikatorrollen.png)
+
 ### Erweiterte Rollenbearbeitung
 
 Hier werden Beitrag, Beitragszeitraum und Beschreibung der Beitragsrollen (außer Familienrollen) bearbeitet. Nur hier
 kann ein Beitrag mit Nachkommastellen oder ein negativer Beitrag eingegeben werden. Unter *Gruppen & Rollen* ist das
 nicht möglich.
+
+![Erweiterte Rollenbearbeitung](../images/de/46-einst-erweiterte-rollenbearbeitung.png)
 
 ### Terminauswahl
 
@@ -169,12 +175,14 @@ Die **Terminauswahl** gibt den gewählten Veranstaltungen einen Beitrag von 0 un
 Damit erkennt das Plugin sie als Beitragsrollen, und der Beitrag kann unter *Erweiterte Rollenbearbeitung* eingetragen
 werden.
 
+![Terminauswahl](../images/de/47-einst-terminauswahl.png)
+
 ### Individualbeiträge
 
 Hier wird das Modul [Individualbeiträge](02-beitragsrollen.md#individualbeiträge) aktiviert und es werden die
 Konfigurationen angelegt.
 
-<!-- Bild folgt später: ![Individualbeiträge mit Grund- und Verbrauchsbetrag](../images/de/35-einst-individualbeitraege.png) -->
+![Individualbeiträge mit Grund- und Verbrauchsbetrag](../images/de/35-einst-individualbeitraege.png)
 
 ## Export & Kommunikation
 
@@ -197,6 +205,8 @@ Dateinamen werden ohne Endung angegeben. Das Plugin hängt Fälligkeitsdatum und
 
 Dateiname und Dateityp für den Export der Rechnungsdaten.
 
+![Rechnung](../images/de/48-einst-rechnung.png)
+
 ### E-Mail-Benachrichtigungen
 
 Die Texte für Zahlungserinnerung (*Beitragszahlungen E-Mail-Text*), Vorabinformation und Zahlungsaufforderung
@@ -204,12 +214,14 @@ Die Texte für Zahlungserinnerung (*Beitragszahlungen E-Mail-Text*), Vorabinform
 Inhalt, getrennt durch die Platzhalter `#subject#` und `#content#`. Welche weiteren Platzhalter es gibt, steht in der
 Beschreibung auf der Seite.
 
-<!-- Bild folgt später: ![E-Mail-Benachrichtigungen](../images/de/37-einst-email.png) -->
+![E-Mail-Benachrichtigungen](../images/de/37-einst-email.png)
 
 ### Systembenachrichtigung
 
 Admidio benachrichtigt bei Profiländerungen. Bei Arbeiten mit dem Plugin (z. B. einer Neuberechnung) können dabei
 sehr viele Benachrichtigungen entstehen. Hier können sie für das Plugin vorübergehend ausgesetzt werden.
+
+![Systembenachrichtigung](../images/de/49-einst-systembenachrichtigung.png)
 
 ## System
 
@@ -225,6 +237,8 @@ Gläubiger-ID `DE98ZZZ09999999999`), die vor dem ersten Export ersetzt werden m�
 
 > **Hinweis**
 > Eine Mandatsänderung ist nötig, wenn sich Mandatsdaten seit dem letzten Einzug geändert haben.
+
+![Mandatsänderung des Zahlungsempfängers](../images/de/50-mandatsaenderung-empfaenger.png)
 
 ### Mandatsverwaltung
 
@@ -261,7 +275,7 @@ Eine Mandatsreferenz besteht aus drei Abschnitten. Die Mindestlänge wird in den
 Hier werden die Spalten (Profilfelder) der Ansichten *Beitragszahlungen*, *Mandatsverwaltung*, *Fälligkeitsdatum* und
 *Rechnung* festgelegt.
 
-<!-- Bild folgt später: ![Ansichtsdefinitionen](../images/de/40-einst-ansichtsdefinitionen.png) -->
+![Ansichtsdefinitionen](../images/de/40-einst-ansichtsdefinitionen.png)
 
 ### Übersichts-Widget
 
@@ -274,10 +288,14 @@ festgelegt (*Übersicht Erweiterungen*); der Button *Widget-Einstellungen öffne
 Admidio protokolliert alle Änderungen an Profildaten. Bei Arbeiten mit dem Plugin (z. B. einer Neuberechnung) kann
 das Protokoll dadurch stark wachsen. Hier kann die Protokollierung für das Plugin vorübergehend ausgesetzt werden.
 
+![Änderungshistorie](../images/de/51-einst-aenderungshistorie.png)
+
 ### Voreinstellung Rollenauswahl
 
 Für die Seiten Neuberechnung, Beitragszahlungen, Fälligkeitsdatum und Mitgliedsnummern erzeugen kann hier die
 *Rollenauswahl* vorbelegt werden.
+
+![Voreinstellung Rollenauswahl](../images/de/52-einst-rollenauswahl.png)
 
 ### Deinstallation
 
@@ -295,7 +313,7 @@ erhalten. Nach der Rückfrage zeigt das Plugin eine Liste aller Löschvorgänge 
 Das Plugin selbst wird unter *Administration → Erweiterungen* entfernt (siehe
 [Entfernen](01-installation.md#entfernen)).
 
-<!-- Bild folgt später: ![Deinstallation](../images/de/41-einst-deinstallation.png) -->
+![Deinstallation](../images/de/41-einst-deinstallation.png)
 
 > **Achtung**
 > Gelöschte Mitgliederdaten (z. B. IBAN oder Mitgliedsnummer) können nicht wiederhergestellt werden!

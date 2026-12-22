@@ -50,7 +50,7 @@ Ausführliche Anleitung mit Bildern: [Deutsch](docs/de/README.md) · [English](d
   Mandat und eine eigene Zugriffsrolle.
 
 Eine SEPA-XML-Datei schickt das Plugin nicht selbst an die Bank. Dafür wird ein Homebanking-Programm verwendet,
-z. B. Jameica/Hibiscus.
+z. B. Jameica/Hibiscus. Manche Banken nehmen die Datei auch per USB-Stick an.
 
 ## Voraussetzungen
 

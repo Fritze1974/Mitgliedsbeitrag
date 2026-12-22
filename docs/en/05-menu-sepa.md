@@ -5,7 +5,7 @@
 The menu **SEPA** contains all functions for direct debits: Due date, Export, Pre-notification, Create mandate
 references and Edit mandate.
 
-<!-- Bild folgt später: ![Menu SEPA](../images/en/13-menu-sepa.png) -->
+![Menu SEPA](../images/en/13-menu-sepa.png)
 
 > **Important**
 > Due date, export and pre-notification require a completed fee calculation.
@@ -116,7 +116,7 @@ The message text with placeholders is set under *→ Preferences – Export & Co
 - **Several members marked:** the text contains placeholders. They are replaced for each person only when the message
   is sent.
 
-<!-- Bild folgt später: ![Message to several members with placeholders](../images/en/17-pre-notification-mail.png) -->
+![Message to several members with placeholders](../images/en/17-pre-notification-mail.png)
 
 ## Create mandate references
 
@@ -138,7 +138,7 @@ A preview is shown first. Only *Save* stores the new mandate references.
   changed through *Edit profile*. The filter shows all members, only those with or only those without a mandate date.
 - **Change of mandate:** through the edit icon in the member's row.
 
-<!-- Bild folgt später: ![Change of mandate for a payer](../images/en/20-mandate-change.png) -->
+![Change of mandate for a payer](../images/en/20-mandate-change.png)
 
 > **Note**
 > A change of mandate is needed when mandate data have changed since the last collection, e.g. a new IBAN at the same

@@ -112,7 +112,7 @@ the necessary update steps. Preferences and data are kept.
   (currently *cashbook*). Admidio shows which case applies before removing. If an access role cannot be deleted, the
   plugin writes this to the Admidio log.
 
-<!-- Bild folgt später: ![Confirmation when removing in the plugin manager](../images/en/04-remove-warning.png) -->
+![Confirmation when removing in the plugin manager](../images/en/04-remove-warning.png)
 
 > **Attention**
 > Deleted member data (e.g. IBAN or membership number) cannot be restored. Make a backup of the database first. If you

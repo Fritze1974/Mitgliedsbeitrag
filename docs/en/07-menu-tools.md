@@ -5,7 +5,7 @@
 The menu **Tools** contains all further administration tasks: Generate membership numbers, Update family roles,
 Copying, Tests and Overview of roles.
 
-<!-- Bild folgt später: ![Menu Tools](../images/en/23-menu-tools.png) -->
+![Menu Tools](../images/en/23-menu-tools.png)
 
 > **Note**
 > The preferences are part of the Admidio preferences under *Administration → Preferences → Extensions*. The menu item
@@ -34,7 +34,7 @@ plugin says so. If a membership number exists twice, it stops.
 
 A preview is shown first; differences are printed in bold. Only *Save* stores the new data.
 
-<!-- Bild folgt später: ![Preview of Update family roles](../images/en/25-update-family-roles.png) -->
+![Preview of Update family roles](../images/en/25-update-family-roles.png)
 
 ## Copying
 
@@ -46,7 +46,7 @@ A preview is shown first; differences are printed in bold. Only *Save* stores th
 
 Profile fields with different data types (e.g. date and text) cannot be copied.
 
-<!-- Bild folgt später: ![Copying profile data](../images/en/26-copying.png) -->
+![Copying profile data](../images/en/26-copying.png)
 
 ## Tests
 
@@ -84,6 +84,12 @@ Profile fields with different data types (e.g. date and text) cannot be copied.
 
 ![Result of the tests](../images/en/27-tests.png)
 
+Examples of test conditions that are not met:
+
+![Role membership (mandatory) listing members without a mandatory role](../images/en/54-tests-mandatory.png)
+
+![Mandate management and BIC test with errors found](../images/en/53-tests-failures.png)
+
 ## Overview of roles
 
 The **Overview of roles** shows all contribution roles with the number of their members. It also shows whether the
@@ -100,7 +106,7 @@ Under **Help** you find
 - **Documentation**: this manual (in German for a German user interface, otherwise in English),
 - **About Membership fee**: name, version and date of the plugin.
 
-<!-- Bild folgt später: ![Menu Help](../images/en/29-menu-help.png) -->
+![Menu Help](../images/en/29-menu-help.png)
 
 ---
 
