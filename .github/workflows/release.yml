@@ -1,0 +1,27 @@
+# Release bauen, sobald ein Tag wie v7.0.0 gepusht wird: Versionen, PHP-Syntax und Sprachdateien
+# prüfen, membershipfee-X.Y.Z.zip bauen und das GitHub-Release mit SHA-256-Prüfsumme anlegen.
+# Das Release nicht von Hand auf GitHub anlegen, sonst scheitert der letzte Schritt.
+# Die Schritte stehen zentral in https://github.com/Fritze1974/admidio-plugin-workflows
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: Fritze1974/admidio-plugin-workflows/.github/workflows/plugin-release.yml@a300a32c75430308bf48a1afa7cbaf6b1bf741d6 # v1.1.0
+    with:
+      plugin-name: membershipfee
+      release-title: 'Mitgliedsbeitrag / Membership Fee'
+      # Die README nennt keine Versionsnummer
+      readme-files: ''
+      # Vorabversionen (z. B. v7.0.0-beta.5) haben keinen eigenen Abschnitt im Changelog,
+      # dort erzeugt GitHub den Text aus den Änderungen
+      changelog-file: ${{ !contains(github.ref_name, '-') && 'CHANGELOG.md' || '' }}
+      install-note-de: 'Vor einem Update von Version 6.x bitte eine Datensicherung anlegen und die Hinweise in der README lesen.'
+      install-note-en: 'Before updating from version 6.x, please create a backup and read the notes in the README.'
