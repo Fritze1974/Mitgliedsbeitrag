@@ -1,0 +1,16 @@
+# PHP-Prüfung bei jedem Push und Pull Request mit PHP 8.2 bis 8.6.
+# Die Schritte stehen zentral in https://github.com/Fritze1974/admidio-plugin-workflows
+name: PHP-Check
+
+on:
+  push:
+    branches: [ main, master, 'v7.0', 'v7/**' ]
+  pull_request:
+    branches: [ main, master, 'v7.0', 'v7/**' ]
+
+permissions:
+  contents: read
+
+jobs:
+  php-check:
+    uses: Fritze1974/admidio-plugin-workflows/.github/workflows/plugin-php-check.yml@a300a32c75430308bf48a1afa7cbaf6b1bf741d6 # v1.1.0
