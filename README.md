@@ -4,9 +4,16 @@
 
 🇬🇧 **English** · 🇩🇪 [Deutsch](README.de.md)
 
-Membership fee calculates the fees of a club from the role memberships in [Admidio](https://www.admidio.org) and
-creates SEPA direct debit files, invoice data and pre-notifications from them. The plugin only works together with
-Admidio.
+[![Admidio 6](https://img.shields.io/badge/Admidio-6.x-0c3550)](https://www.admidio.org)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](https://www.php.net)
+[![License: GPL-2.0-only](https://img.shields.io/badge/License-GPL--2.0--only-blue)](LICENSE)
+
+Membership fee calculates membership fees based on a member's role affiliations.
+
+Membership fee is a plugin for the online membership management system Admidio (https://www.admidio.org) and cannot be
+used without it.
+
+From the fees it creates SEPA direct debit files, invoice data and pre-notifications.
 
 **Version 7.0.0-beta.5** · plugin ID `membershipfee` · for Admidio 6 · author: rmb
 
@@ -29,7 +36,8 @@ Full manual with pictures: [English](docs/en/README.md) · [Deutsch](docs/de/REA
 9. [Overview widget](#overview-widget)
 10. [Default values and languages](#default-values-and-languages)
 11. [Removing](#removing)
-12. [Changes and licence](#changes-and-licence)
+12. [Change history](#change-history)
+13. [License](#license)
 
 ---
 
@@ -164,11 +172,21 @@ honorary members or family members whose fee is paid by someone else, never see 
 Language files exist for German (`de.xml` informal, `de-DE.xml` formal), English, French, Dutch, Norwegian, Romanian
 and Spanish.
 
-Values that the plugin writes to the database come from the language that is active at that moment: the default
-settings (fee text prefix and suffix, family role prefix and description, example bank and account holder, invoice
-file name, mandate reference prefixes), the descriptions of the profile fields and the email texts. Once written, a
-value belongs to the organisation; changing the language later does not change it. Values that end up in SEPA files
-only use characters allowed there.
+Default values that the plugin writes to the database come from the language files, in the language that is active at
+that moment:
+
+- the default settings in `src/configdata.php` (fee text prefix and suffix, family role prefix and description,
+  example bank and account holder, invoice file name, mandate reference prefixes), written when the plugin is first
+  started or a setting is added;
+- the descriptions of the profile fields the plugin creates (`src/Service/Installation.php`);
+- the e-mail texts, written when they are first shown.
+
+These language keys start with `PLG_MEMBERSHIPFEE_DEFAULT_`. Once written, a value belongs to the organisation:
+changing the language later does not change it. The default fee text prefix contains the current year. Values that end
+up in SEPA files only use characters allowed there.
+
+The payment information ID in the SEPA XML file (`PLG_MEMBERSHIPFEE_SEPA_PAYMENT_ID`) is also taken from the language
+files.
 
 ## Removing
 
@@ -182,9 +200,14 @@ only use characters allowed there.
 Deleted member data such as IBAN or membership number cannot be restored. Make a backup of the database first. If you
 want to keep the data, only **disable** the plugin.
 
-## Changes and licence
+## Change history
 
-The changes of version 7.0.0 are listed in [CHANGELOG.md](CHANGELOG.md). Older versions are described in the
-[change history](https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#aenderungshistorie).
+The changes of version 7.0.0 (Admidio 6) are listed in [CHANGELOG.md](CHANGELOG.md).
+The [change history](https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#aenderungshistorie)
+provides detailed information about the bug fixes and improvements in each version.
 
-Membership fee for Admidio · © rmb · [GPL-2.0-only](LICENSE)
+## License
+
+Membership fee for Admidio · © rmb
+
+Free software under the **GNU General Public License, version 2** (`GPL-2.0-only`), see [LICENSE](LICENSE).

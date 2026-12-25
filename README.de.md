@@ -4,9 +4,16 @@
 
 🇬🇧 [English](README.md) · 🇩🇪 **Deutsch**
 
-Mitgliedsbeitrag berechnet die Beiträge eines Vereins aus den Rollenmitgliedschaften in
-[Admidio](https://www.admidio.org) und erzeugt daraus SEPA-Lastschriftdateien, Rechnungsdaten und Vorabinformationen.
-Das Plugin läuft nur zusammen mit Admidio.
+[![Admidio 6](https://img.shields.io/badge/Admidio-6.x-0c3550)](https://www.admidio.org)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](https://www.php.net)
+[![Lizenz: GPL-2.0-only](https://img.shields.io/badge/Lizenz-GPL--2.0--only-blue)](LICENSE)
+
+Mitgliedsbeitrag berechnet Mitgliedsbeiträge anhand der Rollenzugehörigkeiten eines Mitglieds.
+
+Mitgliedsbeitrag ist ein Plugin für die Online-Mitgliederverwaltung Admidio (https://www.admidio.org) und kann nicht
+ohne sie verwendet werden.
+
+Aus den Beiträgen erzeugt es SEPA-Lastschriftdateien, Rechnungsdaten und Vorabinformationen.
 
 **Version 7.0.0-beta.5** · Plugin-ID `membershipfee` · für Admidio 6 · Autor: rmb
 
@@ -29,7 +36,8 @@ Ausführliche Anleitung mit Bildern: [Deutsch](docs/de/README.md) · [English](d
 9. [Übersichts-Widget](#übersichts-widget)
 10. [Standardwerte und Sprachen](#standardwerte-und-sprachen)
 11. [Entfernen](#entfernen)
-12. [Änderungen und Lizenz](#änderungen-und-lizenz)
+12. [Änderungshistorie](#änderungshistorie)
+13. [Lizenz](#lizenz)
 
 ---
 
@@ -168,14 +176,24 @@ Person zahlt, sehen das Widget nie.
 
 ## Standardwerte und Sprachen
 
-Sprachdateien gibt es für Deutsch (`de.xml` du, `de-DE.xml` Sie), Englisch, Französisch, Niederländisch, Norwegisch, Rumänisch und
-Spanisch.
+Sprachdateien gibt es für Deutsch (`de.xml` du, `de-DE.xml` Sie), Englisch, Französisch, Niederländisch, Norwegisch,
+Rumänisch und Spanisch.
 
-Werte, die das Plugin in die Datenbank schreibt, kommen aus der Sprachdatei, die in diesem Moment aktiv ist: die
-Standardeinstellungen (Präfix und Suffix des Beitragstexts, Präfix und Beschreibung der Familienrolle, Beispielbank
-und Kontoinhaber, Dateiname der Rechnung, Präfixe der Mandatsreferenz), die Beschreibungen der Profilfelder und die
-E-Mail-Texte. Einmal geschrieben, gehört ein Wert der Organisation; ein späterer Sprachwechsel ändert ihn nicht. Werte,
-die in SEPA-Dateien landen, verwenden nur dort erlaubte Zeichen.
+Standardwerte, die das Plugin in die Datenbank schreibt, kommen aus den Sprachdateien, in der Sprache, die in diesem
+Moment aktiv ist:
+
+- die Standardeinstellungen in `src/configdata.php` (Präfix und Suffix des Beitragstexts, Präfix und Beschreibung der
+  Familienrolle, Beispielbank und Kontoinhaber, Dateiname der Rechnung, Präfixe der Mandatsreferenz), geschrieben beim
+  ersten Start des Plugins oder wenn eine Einstellung hinzukommt;
+- die Beschreibungen der Profilfelder, die das Plugin anlegt (`src/Service/Installation.php`);
+- die E-Mail-Texte, geschrieben beim ersten Anzeigen.
+
+Diese Sprachschlüssel beginnen mit `PLG_MEMBERSHIPFEE_DEFAULT_`. Einmal geschrieben, gehört ein Wert der Organisation:
+Ein späterer Sprachwechsel ändert ihn nicht. Das voreingestellte Präfix des Beitragstexts enthält das aktuelle Jahr.
+Werte, die in SEPA-Dateien landen, verwenden nur dort erlaubte Zeichen.
+
+Auch die Kennung der Zahlungsinformation in der SEPA-XML-Datei (`PLG_MEMBERSHIPFEE_SEPA_PAYMENT_ID`) kommt aus den
+Sprachdateien.
 
 ## Entfernen
 
@@ -189,9 +207,14 @@ die in SEPA-Dateien landen, verwenden nur dort erlaubte Zeichen.
 Gelöschte Mitgliederdaten wie IBAN oder Mitgliedsnummer lassen sich nicht wiederherstellen. Vorher die Datenbank
 sichern. Wer die Daten behalten will, **deaktiviert** das Plugin nur.
 
-## Änderungen und Lizenz
+## Änderungshistorie
 
-Die Änderungen von Version 7.0.0 stehen in [CHANGELOG.md](CHANGELOG.md). Ältere Versionen beschreibt die
-[Änderungshistorie](https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#aenderungshistorie).
+Die Änderungen von Version 7.0.0 (Admidio 6) stehen in [CHANGELOG.md](CHANGELOG.md).
+Die [Änderungshistorie](https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#aenderungshistorie)
+informiert ausführlich über die Fehlerbehebungen und Verbesserungen in jeder Version.
 
-Mitgliedsbeitrag für Admidio · © rmb · [GPL-2.0-only](LICENSE)
+## Lizenz
+
+Mitgliedsbeitrag für Admidio · © rmb
+
+Freie Software unter der **GNU General Public License, Version 2** (`GPL-2.0-only`), siehe [LICENSE](LICENSE).
