@@ -1,3 +1,5 @@
+<img src="docs/images/banner-en.webp" alt="Membership fee for Admidio 6: calculate fees from roles, create SEPA direct debits" width="100%">
+
 # Membership fee for Admidio (membershipfee)
 
 🇬🇧 **English** · 🇩🇪 [Deutsch](README.de.md)

@@ -1,3 +1,5 @@
+<img src="docs/images/banner-de.webp" alt="Mitgliedsbeitrag für Admidio 6: Beiträge aus Rollen berechnen, SEPA-Lastschriften erstellen" width="100%">
+
 # Mitgliedsbeitrag für Admidio (membershipfee)
 
 🇬🇧 [English](README.md) · 🇩🇪 **Deutsch**
