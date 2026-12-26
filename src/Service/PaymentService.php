@@ -46,20 +46,32 @@ class PaymentService
      * - clears the data of a mandate change (ORIG_MANDATEID<orgId>, ORIG_IBAN, ORIG_DEBTOR_AGENT)
      * - clears DUEDATE<orgId>
      *
+     * If a payment date already exists and is replaced ($overwrite), only PAID<orgId> is changed.
+     * The first payment date has already completed the direct debit; a mandate change or due date
+     * entered since then belongs to the next one and must be kept.
+     *
      * @param User   $user      User object, already read; it is changed but not saved
      * @param int    $orgId     Id of the organization whose profile fields are used
      * @param string $paidDate  Payment date in the format of the profile field (as payments.php passes it)
-     * @param bool   $overwrite If false (default) nothing is changed when a payment date already exists
+     * @param bool   $overwrite If false (default) nothing is changed when a payment date already exists;
+     *                          if true the existing payment date is replaced
      * @return bool true if the user object was changed, false if a payment date already existed
      *              and $overwrite is false
      */
     public static function markPaid(User $user, int $orgId, string $paidDate, bool $overwrite = false): bool
     {
-        if (!$overwrite && strlen((string) $user->getValue('PAID' . $orgId)) !== 0) {
+        $hasPaidDate = strlen((string) $user->getValue('PAID' . $orgId)) !== 0;
+        if ($hasPaidDate && !$overwrite) {
             return false;
         }
 
         $user->setValue('PAID' . $orgId, $paidDate);
+
+        // nur das Datum einer bereits eingetragenen Zahlung wird korrigiert: der Einzug ist schon abgeschlossen,
+        // Mandatsaenderung und Faelligkeitsdatum gehoeren bereits zum naechsten Einzug und bleiben erhalten
+        if ($hasPaidDate) {
+            return true;
+        }
 
         // BEZAHLT bedeutet, es hat bereits eine Zahlung stattgefunden,
         // die naechste Zahlung kann nur eine Folgelastschrift sein;
